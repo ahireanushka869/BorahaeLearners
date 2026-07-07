@@ -23,8 +23,6 @@ type ChatMessage = {
   text: string;
   translation?: string;
   romanized?: string;
-  englishMeaning?: string;
-  provider?: string;
 };
 
 export default function ChatScreen() {
@@ -32,21 +30,27 @@ export default function ChatScreen() {
     name?: string;
     language?: string;
   }>();
+
   const insets = useSafeAreaInsets();
   const listRef = useRef<FlatList<ChatMessage>>(null);
+
   const [message, setMessage] = useState("");
-  const [language, setLanguage] = useState<LanguageOption>(getLanguageByCode(params.language));
+  const [language, setLanguage] = useState<LanguageOption>(
+    getLanguageByCode(params.language)
+  );
   const [messages, setMessages] = useState<ChatMessage[]>([]);
   const [isLoading, setIsLoading] = useState(false);
 
   useEffect(() => {
     const chosenLanguage = getLanguageByCode(params.language);
     setLanguage(chosenLanguage);
+
     setMessages([
       {
         id: "welcome",
         role: "assistant",
-        text: `Hi ${params.name || "Learner"}, send any word or full sentence and I will translate it into ${chosenLanguage.name} with ${chosenLanguage.romanizationLabel.toLowerCase()}.`,
+        text: "",
+        translation: `Start chatting in English. I will translate to ${chosenLanguage.name}.`,
       },
     ]);
   }, [params.language, params.name]);
@@ -60,43 +64,37 @@ export default function ChatScreen() {
   }, [messages]);
 
   const handleSend = async () => {
-    if (!message.trim() || isLoading) {
-      return;
-    }
+    if (!message.trim() || isLoading) return;
 
     const input = message.trim();
-    const userMessageId = `user-${Date.now()}`;
-    const assistantMessageId = `assistant-${Date.now() + 1}`;
 
-    setMessages((current) => [
-      ...current,
+    setMessages((prev) => [
+      ...prev,
       {
-        id: userMessageId,
+        id: `user-${Date.now()}`,
         role: "user",
         text: input,
       },
     ]);
+
     setMessage("");
     setIsLoading(true);
 
     try {
       const result = await translateText(input, language.code);
 
-      setMessages((current) => [
-        ...current,
+      setMessages((prev) => [
+        ...prev,
         {
-          id: assistantMessageId,
+          id: `assistant-${Date.now()}`,
           role: "assistant",
-          text:
-            result.provider === "live"
-              ? "Here is your full translation."
-              : "This is the best available result right now.",
+          text: "", // ❌ no extra text
           translation: result.translation,
           romanized: result.romanized,
-          englishMeaning: result.englishMeaning,
-          provider: result.provider,
         },
       ]);
+    } catch (err) {
+      console.log("Chat error:", err);
     } finally {
       setIsLoading(false);
     }
@@ -105,19 +103,22 @@ export default function ChatScreen() {
   return (
     <LinearGradient colors={["#2b0a3d", "#5a189a", "#7b2cbf"]} style={styles.gradient}>
       <FloatingHearts />
+
       <SafeAreaView style={styles.safeArea} edges={["top", "left", "right"]}>
         <KeyboardAvoidingView
           style={styles.flex}
           behavior={Platform.OS === "ios" ? "padding" : "height"}
           keyboardVerticalOffset={Platform.OS === "ios" ? 90 : 24}
         >
+          {/* HEADER */}
           <View style={styles.header}>
             <Text style={styles.title}>Chat and Translate</Text>
             <Text style={styles.subtitle}>
-              Translating into {language.name} with {language.romanizationLabel.toLowerCase()}
+              {language.name} ({language.romanizationLabel})
             </Text>
           </View>
 
+          {/* CHAT */}
           <FlatList
             ref={listRef}
             data={messages}
@@ -127,51 +128,57 @@ export default function ChatScreen() {
               { paddingBottom: Math.max(20, insets.bottom + 12) },
             ]}
             keyboardShouldPersistTaps="handled"
-            onContentSizeChange={() => listRef.current?.scrollToEnd({ animated: true })}
+            onContentSizeChange={() =>
+              listRef.current?.scrollToEnd({ animated: true })
+            }
             renderItem={({ item }) => (
               <View
                 style={[
                   styles.bubble,
-                  item.role === "user" ? styles.userBubble : styles.assistantBubble,
+                  item.role === "user"
+                    ? styles.userBubble
+                    : styles.assistantBubble,
                 ]}
               >
-                <Text
-                  style={[
-                    styles.messageText,
-                    item.role === "user" && styles.userMessageText,
-                  ]}
-                >
-                  {item.text}
-                </Text>
-                {item.translation ? <Text style={styles.translation}>{item.translation}</Text> : null}
-                {item.romanized ? (
-                  <Text style={styles.romanized}>
-                    {language.romanizationLabel}: {item.romanized}
+                {/* USER MESSAGE */}
+                {item.role === "user" && (
+                  <Text style={[styles.messageText, styles.userMessageText]}>
+                    {item.text}
                   </Text>
+                )}
+
+                {/* TRANSLATION */}
+                {item.translation ? (
+                  <Text style={styles.translation}>{item.translation}</Text>
                 ) : null}
-                {item.englishMeaning ? (
-                  <Text style={styles.meaning}>Meaning: {item.englishMeaning}</Text>
-                ) : null}
-                {item.provider === "fallback" ? (
-                  <Text style={styles.metaText}>Live translation is currently unavailable.</Text>
+
+                {/* ROMANIZATION */}
+                {item.romanized ? (
+                  <Text style={styles.romanized}>{item.romanized}</Text>
                 ) : null}
               </View>
             )}
           />
 
+          {/* INPUT */}
           <View style={[styles.inputShell, { paddingBottom: Math.max(12, insets.bottom) }]}>
             <View style={styles.inputRow}>
               <TextInput
                 value={message}
                 onChangeText={setMessage}
-                placeholder={`Message in English for ${language.name}`}
+                placeholder="Type in English..."
                 placeholderTextColor="#c9b5e6"
                 style={styles.input}
-                multiline
+                returnKeyType="send"
+                blurOnSubmit={false}
+                onSubmitEditing={handleSend}
                 textAlignVertical="top"
               />
+
               <TouchableOpacity style={styles.sendButton} onPress={handleSend}>
-                <Text style={styles.sendText}>{isLoading ? "..." : "Send"}</Text>
+                <Text style={styles.sendText}>
+                  {isLoading ? "..." : "Send"}
+                </Text>
               </TouchableOpacity>
             </View>
           </View>
@@ -185,6 +192,7 @@ const styles = StyleSheet.create({
   gradient: { flex: 1 },
   safeArea: { flex: 1 },
   flex: { flex: 1 },
+
   header: {
     paddingHorizontal: 20,
     paddingTop: 12,
@@ -200,20 +208,24 @@ const styles = StyleSheet.create({
     color: "#ead7ff",
     fontSize: 15,
   },
+
   chatList: {
     paddingHorizontal: 20,
     paddingTop: 10,
     gap: 12,
   },
+
   bubble: {
     borderRadius: 22,
     padding: 16,
   },
+
   userBubble: {
     alignSelf: "flex-end",
     backgroundColor: "#f0d3ff",
     maxWidth: "80%",
   },
+
   assistantBubble: {
     alignSelf: "flex-start",
     backgroundColor: "rgba(255,255,255,0.12)",
@@ -221,38 +233,34 @@ const styles = StyleSheet.create({
     borderWidth: 1,
     borderColor: "rgba(255,255,255,0.18)",
   },
+
   messageText: {
     color: "#ffffff",
     lineHeight: 22,
   },
+
   userMessageText: {
     color: "#4a0d67",
   },
+
   translation: {
-    marginTop: 10,
+    marginTop: 4,
     fontSize: 20,
     fontWeight: "800",
     color: "#ffffff",
   },
+
   romanized: {
-    marginTop: 8,
+    marginTop: 6,
     color: "#ead7ff",
     fontStyle: "italic",
   },
-  meaning: {
-    marginTop: 8,
-    color: "#f8dfff",
-    fontWeight: "700",
-  },
-  metaText: {
-    marginTop: 8,
-    color: "#ffcad4",
-    fontSize: 12,
-  },
+
   inputShell: {
     paddingHorizontal: 16,
     paddingTop: 8,
   },
+
   inputRow: {
     flexDirection: "row",
     alignItems: "flex-end",
@@ -263,6 +271,7 @@ const styles = StyleSheet.create({
     borderColor: "rgba(255,255,255,0.18)",
     padding: 10,
   },
+
   input: {
     flex: 1,
     color: "#ffffff",
@@ -272,6 +281,7 @@ const styles = StyleSheet.create({
     minHeight: 48,
     maxHeight: 120,
   },
+
   sendButton: {
     backgroundColor: "#f0d3ff",
     borderRadius: 18,
@@ -280,6 +290,7 @@ const styles = StyleSheet.create({
     alignItems: "center",
     justifyContent: "center",
   },
+
   sendText: {
     color: "#4a0d67",
     fontWeight: "800",

@@ -61,6 +61,21 @@ export default function HomeScreen() {
               Study sounds, words, sentences, and grammar in a game-like course.
             </Text>
           </TouchableOpacity>
+
+          <TouchableOpacity
+            style={[styles.button, styles.quizButton]}
+            onPress={() =>
+              router.push({
+                pathname: "/quiz",
+                params,
+              })
+            }
+          >
+            <Text style={styles.secondaryText}>Mock Test</Text>
+            <Text style={styles.secondaryHelper}>
+              Check today&apos;s learning with quick questions, hints, and instant feedback.
+            </Text>
+          </TouchableOpacity>
         </View>
       </SafeAreaView>
     </LinearGradient>
@@ -75,7 +90,7 @@ const styles = StyleSheet.create({
     padding: 24,
   },
   card: {
-    backgroundColor: "rgba(255,255,255,0.12)",
+    backgroundColor: "rgba(82, 1, 1, 0.12)",
     borderRadius: 30,
     padding: 24,
     gap: 16,
@@ -118,6 +133,11 @@ const styles = StyleSheet.create({
     backgroundColor: "rgba(255,255,255,0.12)",
     borderWidth: 1,
     borderColor: "rgba(255,255,255,0.18)",
+  },
+  quizButton: {
+    backgroundColor: "rgba(124,252,152,0.14)",
+    borderWidth: 1,
+    borderColor: "rgba(124,252,152,0.28)",
   },
   primaryText: {
     color: "#4a0d67",

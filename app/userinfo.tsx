@@ -6,7 +6,7 @@ export default function Welcome() {
 
   return (
     <View style={styles.container}>
-      <Text style={styles.text}>Hey… Borahae Learners! 💜</Text>
+      <Text style={styles.text}>Hey... Borahae Learners...!💜</Text>
 
       <TouchableOpacity
         style={styles.button}

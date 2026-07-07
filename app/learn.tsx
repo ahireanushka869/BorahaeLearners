@@ -54,10 +54,10 @@ export default function LearnScreen() {
           </View>
 
           <View style={styles.pathCard}>
-            <Text style={styles.sectionTitle}>Learning path</Text>
+            <Text style={styles.sectionTitle}>1-year learning path</Text>
             <Text style={styles.sectionCopy}>
-              This is a calm 30-lesson plan. Open each lesson space separately so you can
-              focus on just one skill at a time.
+              This is a full {course.totalDays}-day plan with weekly checkpoints, tap-to-flip
+              examples, hearts, hints, XP, and quick quiz rounds.
             </Text>
 
             <View style={styles.pathColumn}>
@@ -78,7 +78,9 @@ export default function LearnScreen() {
                   <Text style={styles.pathNodeStep}>{stage.step}</Text>
                   <Text style={styles.pathNodeTitle}>{stage.title}</Text>
                   <Text style={styles.pathNodeSubtitle}>{stage.subtitle}</Text>
-                  <Text style={styles.pathNodeMeta}>Open lesson</Text>
+                  <Text style={styles.pathNodeMeta}>
+                    Week {stage.week} · Day {stage.day} · +{stage.xp} XP
+                  </Text>
                 </TouchableOpacity>
               ))}
             </View>
@@ -87,8 +89,8 @@ export default function LearnScreen() {
           <View style={styles.questCard}>
             <Text style={styles.sectionTitle}>Today&apos;s focus</Text>
             <Text style={styles.questText}>Finish 1 lesson room from the path</Text>
-            <Text style={styles.questText}>Translate 3 full sentences in chat mode</Text>
-            <Text style={styles.questText}>Review the examples before taking a quick check</Text>
+            <Text style={styles.questText}>Keep all 5 hearts through the quiz round</Text>
+            <Text style={styles.questText}>Tap every example card before answering</Text>
           </View>
         </ScrollView>
       </SafeAreaView>

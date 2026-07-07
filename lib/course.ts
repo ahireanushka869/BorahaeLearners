@@ -6,9 +6,20 @@ export type LessonExample = {
   meaning: string;
 };
 
+export type QuizQuestion = {
+  prompt: string;
+  choices: string[];
+  answer: string;
+  hint: string;
+};
+
 export type LessonStage = {
   id: string;
   step: string;
+  week: number;
+  day: number;
+  unitTitle: string;
+  skill: string;
   title: string;
   subtitle: string;
   xp: number;
@@ -19,1259 +30,1405 @@ export type LessonStage = {
   challengePrompt: string;
   choices: string[];
   answer: string;
+  quizQuestions: QuizQuestion[];
 };
 
 export type CourseBlueprint = {
   hero: string;
+  totalDays: number;
   stages: LessonStage[];
 };
 
-type StageSeed = Omit<LessonStage, "id" | "step" | "xp">;
-
-function expandThirtyStagePlan(seeds: StageSeed[]) {
-  return seeds.map((seed, index) => ({
-    ...seed,
-    id: `stage-${index + 1}`,
-    step: `Lesson ${index + 1}`,
-    xp: 10 + (index % 5) * 5,
-  }));
-}
-
-const koreanCourse: CourseBlueprint = {
-  hero: "A 30-lesson path that moves from Hangul basics to words, sentences, and grammar in a calm study flow.",
-  stages: expandThirtyStagePlan([
-    {
-      title: "Consonants 1",
-      subtitle: "Meet the first Hangul consonants",
-      lessonTitle: "Hangul consonants: first set",
-      lessonIntro: "Start with a few core consonants and connect each symbol to its sound.",
-      notes: [
-        "Learn only a few letters at a time.",
-        "Say the sound aloud before memorizing the shape.",
-        "Look for differences between soft and tense sounds later, not all at once.",
-      ],
-      examples: [
-        { label: "ㄱ", value: "g / k", meaning: "soft g at the start, k-like at the end" },
-        { label: "ㄴ", value: "n", meaning: "clean n sound" },
-        { label: "ㅁ", value: "m", meaning: "closed-lip m sound" },
-      ],
-      challengePrompt: "Which consonant gives the n sound?",
-      choices: ["ㄴ", "ㄱ", "ㅁ"],
-      answer: "ㄴ",
-    },
-    {
-      title: "Consonants 2",
-      subtitle: "Add more common consonants",
-      lessonTitle: "Hangul consonants: second set",
-      lessonIntro: "Add a few more consonants and listen for how they shift in different positions.",
-      notes: [
-        "Some consonants sound softer at the start of a syllable.",
-        "Keep comparing similar pairs slowly.",
-        "Practice with sound before speed.",
-      ],
-      examples: [
-        { label: "ㄷ", value: "d / t", meaning: "soft d at the start, t-like at the end" },
-        { label: "ㅂ", value: "b / p", meaning: "soft b at the start, p-like at the end" },
-        { label: "ㅅ", value: "s", meaning: "sharp s sound" },
-      ],
-      challengePrompt: "Which one is often read like b / p?",
-      choices: ["ㅂ", "ㅅ", "ㄷ"],
-      answer: "ㅂ",
-    },
-    {
-      title: "Vowels 1",
-      subtitle: "Build the first vowel set",
-      lessonTitle: "Basic vowels",
-      lessonIntro: "Now pair consonants with simple vowels so syllables begin to feel natural.",
-      notes: [
-        "Korean vowels have clear mouth shapes.",
-        "Watch the difference between a and eo carefully.",
-        "Practice combining one consonant with many vowels.",
-      ],
-      examples: [
-        { label: "ㅏ", value: "a", meaning: "open a sound" },
-        { label: "ㅓ", value: "eo", meaning: "backer vowel sound" },
-        { label: "ㅗ", value: "o", meaning: "rounded o sound" },
-      ],
-      challengePrompt: "Which vowel is romanized as eo?",
-      choices: ["ㅓ", "ㅗ", "ㅏ"],
-      answer: "ㅓ",
-    },
-    {
-      title: "Vowels 2",
-      subtitle: "Add more everyday vowels",
-      lessonTitle: "Extended vowels",
-      lessonIntro: "Continue with vowels that appear in many beginner words.",
-      notes: [
-        "Repeat the sound before reading the romanization.",
-        "Try pairing the same vowel with different consonants.",
-        "Short practice beats long cramming.",
-      ],
-      examples: [
-        { label: "ㅜ", value: "u", meaning: "rounded u sound" },
-        { label: "ㅡ", value: "eu", meaning: "flat central vowel" },
-        { label: "ㅣ", value: "i", meaning: "clear i sound" },
-      ],
-      challengePrompt: "Which vowel is written as i?",
-      choices: ["ㅣ", "ㅡ", "ㅜ"],
-      answer: "ㅣ",
-    },
-    {
-      title: "Syllable blocks",
-      subtitle: "Combine consonants and vowels",
-      lessonTitle: "Reading syllable blocks",
-      lessonIntro: "Korean groups letters into square-like blocks. Learn to see one block as one spoken unit.",
-      notes: [
-        "Read the whole block, not one letter at a time forever.",
-        "Top-bottom and left-right placement both matter.",
-        "Start with simple CV syllables first.",
-      ],
-      examples: [
-        { label: "가", value: "ga", meaning: "ㄱ + ㅏ" },
-        { label: "나", value: "na", meaning: "ㄴ + ㅏ" },
-        { label: "무", value: "mu", meaning: "ㅁ + ㅜ" },
-      ],
-      challengePrompt: "What is the reading of 가?",
-      choices: ["ga", "na", "mu"],
-      answer: "ga",
-    },
-    {
-      title: "Greetings",
-      subtitle: "Learn opening phrases",
-      lessonTitle: "Basic greetings",
-      lessonIntro: "Move into words you can use right away in simple conversation.",
-      notes: [
-        "Memorize whole greeting chunks, not isolated letters.",
-        "Repeat greetings in a friendly tone.",
-        "Polite forms are useful early on.",
-      ],
-      examples: [
-        { label: "안녕", value: "annyeong", meaning: "hi / hello in a casual tone" },
-        { label: "안녕하세요", value: "annyeonghaseyo", meaning: "hello" },
-        { label: "잘 가요", value: "jal gayo", meaning: "go well / goodbye" },
-      ],
-      challengePrompt: "Which greeting is the polite hello?",
-      choices: ["안녕하세요", "안녕", "잘 가요"],
-      answer: "안녕하세요",
-    },
-    {
-      title: "Polite words",
-      subtitle: "Everyday polite vocabulary",
-      lessonTitle: "Useful polite words",
-      lessonIntro: "These words appear everywhere in early real-life Korean.",
-      notes: [
-        "Use polite vocabulary often until it feels automatic.",
-        "Notice how tone changes the feeling of the exchange.",
-        "Keep meaning attached to the whole phrase.",
-      ],
-      examples: [
-        { label: "감사합니다", value: "gamsahamnida", meaning: "thank you" },
-        { label: "죄송합니다", value: "joesonghamnida", meaning: "sorry" },
-        { label: "네", value: "ne", meaning: "yes" },
-      ],
-      challengePrompt: "Which phrase means thank you?",
-      choices: ["감사합니다", "죄송합니다", "네"],
-      answer: "감사합니다",
-    },
-    {
-      title: "People words",
-      subtitle: "Talk about yourself and others",
-      lessonTitle: "People and identity words",
-      lessonIntro: "Build vocabulary for introducing yourself and talking about people.",
-      notes: [
-        "Start with identity and family words.",
-        "Say the Korean first, then recall the meaning.",
-        "Keep the most useful nouns close to hand.",
-      ],
-      examples: [
-        { label: "사람", value: "saram", meaning: "person" },
-        { label: "학생", value: "haksaeng", meaning: "student" },
-        { label: "친구", value: "chingu", meaning: "friend" },
-      ],
-      challengePrompt: "Which word means student?",
-      choices: ["학생", "친구", "사람"],
-      answer: "학생",
-    },
-    {
-      title: "Places",
-      subtitle: "Talk about where things are",
-      lessonTitle: "Place words",
-      lessonIntro: "Add location vocabulary so you can form simple travel and daily-life sentences.",
-      notes: [
-        "Places work well with question patterns.",
-        "Pair each place word with a simple verb next.",
-        "Imagine a real scene while studying.",
-      ],
-      examples: [
-        { label: "학교", value: "hakgyo", meaning: "school" },
-        { label: "집", value: "jip", meaning: "home" },
-        { label: "역", value: "yeok", meaning: "station" },
-      ],
-      challengePrompt: "Which word means home?",
-      choices: ["집", "역", "학교"],
-      answer: "집",
-    },
-    {
-      title: "Food words",
-      subtitle: "Talk about eating and drinking",
-      lessonTitle: "Food and drink",
-      lessonIntro: "Now you can start forming simple requests and preferences around food.",
-      notes: [
-        "Food vocabulary becomes more useful when paired with verbs.",
-        "Say each word naturally, not robotically.",
-        "Use images in your mind to remember faster.",
-      ],
-      examples: [
-        { label: "물", value: "mul", meaning: "water" },
-        { label: "밥", value: "bap", meaning: "meal / rice" },
-        { label: "커피", value: "keopi", meaning: "coffee" },
-      ],
-      challengePrompt: "Which word means water?",
-      choices: ["물", "밥", "커피"],
-      answer: "물",
-    },
-    {
-      title: "Action verbs",
-      subtitle: "Begin with high-frequency verbs",
-      lessonTitle: "Core beginner verbs",
-      lessonIntro: "Korean sentences become more useful when you know a few strong verbs.",
-      notes: [
-        "Memorize the polite present style first.",
-        "Use verbs in full sentence chunks.",
-        "Repeat one verb across many subjects and nouns.",
-      ],
-      examples: [
-        { label: "가요", value: "gayo", meaning: "go" },
-        { label: "먹어요", value: "meogeoyo", meaning: "eat" },
-        { label: "봐요", value: "bwayo", meaning: "see / watch" },
-      ],
-      challengePrompt: "Which verb means eat?",
-      choices: ["먹어요", "가요", "봐요"],
-      answer: "먹어요",
-    },
-    {
-      title: "Describing words",
-      subtitle: "Add simple adjectives",
-      lessonTitle: "Basic descriptive words",
-      lessonIntro: "Use common descriptive words to make your sentences more expressive.",
-      notes: [
-        "Descriptive forms often behave like verbs in Korean.",
-        "Practice them in short polite sentences.",
-        "Pair one adjective with many nouns.",
-      ],
-      examples: [
-        { label: "좋아요", value: "joayo", meaning: "is good / like" },
-        { label: "작아요", value: "jagayo", meaning: "is small" },
-        { label: "커요", value: "keoyo", meaning: "is big" },
-      ],
-      challengePrompt: "Which phrase means is big?",
-      choices: ["커요", "좋아요", "작아요"],
-      answer: "커요",
-    },
-    {
-      title: "Numbers",
-      subtitle: "Use native and common counting forms",
-      lessonTitle: "Starter numbers",
-      lessonIntro: "Numbers appear everywhere, so get comfortable with small sets first.",
-      notes: [
-        "Count out loud with rhythm.",
-        "Attach numbers to real objects.",
-        "Do not rush long number chains at the beginning.",
-      ],
-      examples: [
-        { label: "하나", value: "hana", meaning: "one" },
-        { label: "둘", value: "dul", meaning: "two" },
-        { label: "셋", value: "set", meaning: "three" },
-      ],
-      challengePrompt: "Which word means two?",
-      choices: ["둘", "셋", "하나"],
-      answer: "둘",
-    },
-    {
-      title: "Topic marker",
-      subtitle: "Introduce 은 / 는",
-      lessonTitle: "Topic marker basics",
-      lessonIntro: "One of the first key grammar patterns is marking the topic of the sentence.",
-      notes: [
-        "은 / 는 often highlights what the sentence is about.",
-        "Do not worry about mastering every nuance immediately.",
-        "Practice with very short subject lines first.",
-      ],
-      examples: [
-        { label: "저는", value: "jeoneun", meaning: "as for me / I (topic)" },
-        { label: "오늘은", value: "oneureun", meaning: "as for today" },
-        { label: "학교는", value: "hakgyoneun", meaning: "as for the school" },
-      ],
-      challengePrompt: "Which marker is used as a topic marker here?",
-      choices: ["은 / 는", "을 / 를", "이 / 가"],
-      answer: "은 / 는",
-    },
-    {
-      title: "Subject marker",
-      subtitle: "Use 이 / 가 naturally",
-      lessonTitle: "Subject marker basics",
-      lessonIntro: "Now compare the subject marker to the topic marker in short examples.",
-      notes: [
-        "이 / 가 often places focus on the subject itself.",
-        "Do not over-translate; watch how it feels in examples.",
-        "Use tiny contrast pairs for practice.",
-      ],
-      examples: [
-        { label: "고양이가", value: "goyangiga", meaning: "the cat (subject)" },
-        { label: "비가", value: "biga", meaning: "rain (subject)" },
-        { label: "친구가", value: "chinguga", meaning: "friend (subject)" },
-      ],
-      challengePrompt: "Which marker set acts as the subject marker?",
-      choices: ["이 / 가", "은 / 는", "에"],
-      answer: "이 / 가",
-    },
-    {
-      title: "Object marker",
-      subtitle: "Use 을 / 를 with verbs",
-      lessonTitle: "Object marker basics",
-      lessonIntro: "Object marking helps you connect actions clearly to what is being acted on.",
-      notes: [
-        "Attach 을 / 를 to the noun receiving the action.",
-        "Practice with reading, seeing, and eating verbs.",
-        "Short object-verb pairs are enough at first.",
-      ],
-      examples: [
-        { label: "책을 읽어요", value: "chaegeul ilgeoyo", meaning: "I read a book" },
-        { label: "물을 마셔요", value: "mureul masyeoyo", meaning: "I drink water" },
-        { label: "영화를 봐요", value: "yeonghwareul bwayo", meaning: "I watch a movie" },
-      ],
-      challengePrompt: "Which marker set is the object marker?",
-      choices: ["을 / 를", "이 / 가", "은 / 는"],
-      answer: "을 / 를",
-    },
-    {
-      title: "Location marker",
-      subtitle: "Use 에 for place and time",
-      lessonTitle: "Location and time marker",
-      lessonIntro: "A small marker can show where or when something happens.",
-      notes: [
-        "에 often marks a location or time point.",
-        "Pair it with places and daily schedule words.",
-        "Read each example as a chunk.",
-      ],
-      examples: [
-        { label: "학교에 가요", value: "hakgyoe gayo", meaning: "go to school" },
-        { label: "집에 있어요", value: "jibe isseoyo", meaning: "am at home" },
-        { label: "세시에 만나요", value: "sesie mannayo", meaning: "meet at three o'clock" },
-      ],
-      challengePrompt: "Which particle often marks location or time?",
-      choices: ["에", "를", "는"],
-      answer: "에",
-    },
-    {
-      title: "Existence verbs",
-      subtitle: "Use 있어요 and 없어요",
-      lessonTitle: "Existence and absence",
-      lessonIntro: "These two forms help you say whether something exists or not.",
-      notes: [
-        "있어요 means there is / have in many beginner contexts.",
-        "없어요 means there is not / do not have.",
-        "Practice with objects, people, and locations.",
-      ],
-      examples: [
-        { label: "물이 있어요", value: "muri isseoyo", meaning: "there is water" },
-        { label: "시간이 없어요", value: "sigani eopseoyo", meaning: "there is no time" },
-        { label: "친구가 있어요", value: "chinguga isseoyo", meaning: "I have a friend / there is a friend" },
-      ],
-      challengePrompt: "Which form means there is not?",
-      choices: ["없어요", "있어요", "가요"],
-      answer: "없어요",
-    },
-    {
-      title: "Questions",
-      subtitle: "Ask simple questions",
-      lessonTitle: "Question patterns",
-      lessonIntro: "Asking clear questions helps you move from recognition into conversation.",
-      notes: [
-        "Question words are more useful than long memorized phrases.",
-        "Keep the sentence shape simple.",
-        "Practice with where, what, and who.",
-      ],
-      examples: [
-        { label: "어디에 가요?", value: "eodie gayo?", meaning: "where are you going?" },
-        { label: "뭐예요?", value: "mwoyeyo?", meaning: "what is it?" },
-        { label: "누구예요?", value: "nuguyeyo?", meaning: "who is it?" },
-      ],
-      challengePrompt: "Which question asks where?",
-      choices: ["어디에 가요?", "누구예요?", "뭐예요?"],
-      answer: "어디에 가요?",
-    },
-    {
-      title: "Self-introduction",
-      subtitle: "Say who you are",
-      lessonTitle: "Introducing yourself",
-      lessonIntro: "This stage helps you speak about yourself with confidence in a polite style.",
-      notes: [
-        "Memorize a few flexible introduction frames.",
-        "Swap in your own name and role.",
-        "Use the polite ending naturally.",
-      ],
-      examples: [
-        { label: "저는 학생이에요", value: "jeoneun haksaengieyo", meaning: "I am a student" },
-        { label: "저는 민지예요", value: "jeoneun Minjiyeyo", meaning: "I am Minji" },
-        { label: "한국어를 배워요", value: "hangugeoreul baewoyo", meaning: "I learn Korean" },
-      ],
-      challengePrompt: "Which sentence means I am a student?",
-      choices: ["저는 학생이에요", "한국어를 배워요", "어디에 가요?"],
-      answer: "저는 학생이에요",
-    },
-    {
-      title: "Daily routines",
-      subtitle: "Talk about regular life",
-      lessonTitle: "Routine expressions",
-      lessonIntro: "Now connect time and action to describe your day.",
-      notes: [
-        "Use one time phrase plus one action.",
-        "Routine language makes verb practice easier.",
-        "Keep sentence order natural and consistent.",
-      ],
-      examples: [
-        { label: "아침에 공부해요", value: "achim-e gongbuhaeyo", meaning: "I study in the morning" },
-        { label: "밤에 자요", value: "bam-e jayo", meaning: "I sleep at night" },
-        { label: "학교에 가요", value: "hakgyoe gayo", meaning: "I go to school" },
-      ],
-      challengePrompt: "Which sentence means I sleep at night?",
-      choices: ["밤에 자요", "아침에 공부해요", "학교에 가요"],
-      answer: "밤에 자요",
-    },
-    {
-      title: "Likes and dislikes",
-      subtitle: "Say what you enjoy",
-      lessonTitle: "Preferences",
-      lessonIntro: "Preference patterns appear in many friendly everyday conversations.",
-      notes: [
-        "좋아해요 means like in a personal preference sense.",
-        "싫어해요 means dislike.",
-        "Use nouns you already know to make the pattern stick.",
-      ],
-      examples: [
-        { label: "커피를 좋아해요", value: "keopireul joahaeyo", meaning: "I like coffee" },
-        { label: "비를 싫어해요", value: "bireul silheohaeyo", meaning: "I dislike rain" },
-        { label: "음악을 좋아해요", value: "eumageul joahaeyo", meaning: "I like music" },
-      ],
-      challengePrompt: "Which phrase means I like coffee?",
-      choices: ["커피를 좋아해요", "비를 싫어해요", "음악을 좋아해요"],
-      answer: "커피를 좋아해요",
-    },
-    {
-      title: "Requests",
-      subtitle: "Ask politely for things",
-      lessonTitle: "Making polite requests",
-      lessonIntro: "Requests help you move from description into interaction.",
-      notes: [
-        "Please-style requests often use 주세요.",
-        "Keep the noun clear.",
-        "Polite tone matters as much as grammar.",
-      ],
-      examples: [
-        { label: "물 주세요", value: "mul juseyo", meaning: "please give me water" },
-        { label: "도와주세요", value: "dowajuseyo", meaning: "please help me" },
-        { label: "천천히 말해주세요", value: "cheoncheonhi malhaejuseyo", meaning: "please speak slowly" },
-      ],
-      challengePrompt: "Which phrase means please help me?",
-      choices: ["도와주세요", "물 주세요", "천천히 말해주세요"],
-      answer: "도와주세요",
-    },
-    {
-      title: "Past tense",
-      subtitle: "Talk about yesterday",
-      lessonTitle: "Past tense basics",
-      lessonIntro: "A simple shift in the ending lets you speak about completed actions.",
-      notes: [
-        "Do not chase every irregular form immediately.",
-        "Start with common verbs in simple contexts.",
-        "Compare present and past side by side.",
-      ],
-      examples: [
-        { label: "갔어요", value: "gasseoyo", meaning: "went" },
-        { label: "먹었어요", value: "meogeosseoyo", meaning: "ate" },
-        { label: "봤어요", value: "bwasseoyo", meaning: "saw / watched" },
-      ],
-      challengePrompt: "Which form means went?",
-      choices: ["갔어요", "봤어요", "먹었어요"],
-      answer: "갔어요",
-    },
-    {
-      title: "Future plans",
-      subtitle: "Speak about later and tomorrow",
-      lessonTitle: "Future and intention",
-      lessonIntro: "You can now begin expressing plans, goals, and intentions more clearly.",
-      notes: [
-        "Future meaning can come from time words and sentence endings together.",
-        "Simple intention patterns are enough for beginners.",
-        "Keep the action word familiar.",
-      ],
-      examples: [
-        { label: "내일 갈 거예요", value: "naeil gal geoyeyo", meaning: "I will go tomorrow" },
-        { label: "공부할 거예요", value: "gongbuhal geoyeyo", meaning: "I will study" },
-        { label: "만날 거예요", value: "mannal geoyeyo", meaning: "I will meet" },
-      ],
-      challengePrompt: "Which phrase means I will study?",
-      choices: ["공부할 거예요", "내일 갈 거예요", "만날 거예요"],
-      answer: "공부할 거예요",
-    },
-    {
-      title: "Time words",
-      subtitle: "Use today, tomorrow, morning, night",
-      lessonTitle: "Time expressions",
-      lessonIntro: "Time words make your sentences more natural and easier to understand.",
-      notes: [
-        "Learn time words in small groups.",
-        "Attach them to routine verbs.",
-        "Use them with both present and past patterns.",
-      ],
-      examples: [
-        { label: "오늘", value: "oneul", meaning: "today" },
-        { label: "내일", value: "naeil", meaning: "tomorrow" },
-        { label: "어제", value: "eoje", meaning: "yesterday" },
-      ],
-      challengePrompt: "Which word means tomorrow?",
-      choices: ["내일", "오늘", "어제"],
-      answer: "내일",
-    },
-    {
-      title: "Travel essentials",
-      subtitle: "Handle simple movement and directions",
-      lessonTitle: "Travel phrases",
-      lessonIntro: "This stage gives you useful movement and direction language for real-life situations.",
-      notes: [
-        "Keep travel phrases short and clear.",
-        "Prioritize understanding over perfect nuance.",
-        "Question patterns are especially useful here.",
-      ],
-      examples: [
-        { label: "역이 어디예요?", value: "yeogi eodiyeyo?", meaning: "where is the station?" },
-        { label: "왼쪽", value: "oenjjok", meaning: "left" },
-        { label: "오른쪽", value: "oreunjjok", meaning: "right" },
-      ],
-      challengePrompt: "Which phrase asks where the station is?",
-      choices: ["역이 어디예요?", "오른쪽", "왼쪽"],
-      answer: "역이 어디예요?",
-    },
-    {
-      title: "Ability",
-      subtitle: "Say can and cannot",
-      lessonTitle: "Ability expressions",
-      lessonIntro: "Talking about what you can do is a strong conversation skill.",
-      notes: [
-        "Ability patterns are useful with speaking, reading, and understanding.",
-        "Keep the verb simple.",
-        "Use contrast practice: can and cannot.",
-      ],
-      examples: [
-        { label: "할 수 있어요", value: "hal su isseoyo", meaning: "can do" },
-        { label: "읽을 수 있어요", value: "ilgeul su isseoyo", meaning: "can read" },
-        { label: "들을 수 없어요", value: "deureul su eopseoyo", meaning: "cannot hear" },
-      ],
-      challengePrompt: "Which phrase means can read?",
-      choices: ["읽을 수 있어요", "할 수 있어요", "들을 수 없어요"],
-      answer: "읽을 수 있어요",
-    },
-    {
-      title: "Connecting ideas",
-      subtitle: "Join short thoughts together",
-      lessonTitle: "Sentence linking",
-      lessonIntro: "This stage helps you move from isolated statements to smoother speech.",
-      notes: [
-        "Linking creates more natural flow.",
-        "Do not build long complex sentences too early.",
-        "Two short joined ideas are enough.",
-      ],
-      examples: [
-        { label: "그리고", value: "geurigo", meaning: "and" },
-        { label: "하지만", value: "hajiman", meaning: "but" },
-        { label: "그래서", value: "geuraeseo", meaning: "so / therefore" },
-      ],
-      challengePrompt: "Which connector means but?",
-      choices: ["하지만", "그리고", "그래서"],
-      answer: "하지만",
-    },
-    {
-      title: "Reason and cause",
-      subtitle: "Say why something happens",
-      lessonTitle: "Reason expressions",
-      lessonIntro: "Reasons make your speech sound fuller and more intentional.",
-      notes: [
-        "Reason language is powerful even in simple sentences.",
-        "Keep the cause clear and short.",
-        "Use vocabulary you already know.",
-      ],
-      examples: [
-        { label: "왜", value: "wae", meaning: "why" },
-        { label: "바빠요", value: "bappayo", meaning: "am busy" },
-        { label: "그래서 못 가요", value: "geuraeseo mot gayo", meaning: "so I cannot go" },
-      ],
-      challengePrompt: "Which word means why?",
-      choices: ["왜", "그래서", "바빠요"],
-      answer: "왜",
-    },
-    {
-      title: "Comparisons",
-      subtitle: "Say more, less, bigger, smaller",
-      lessonTitle: "Simple comparison language",
-      lessonIntro: "Comparisons help you describe and evaluate things more naturally.",
-      notes: [
-        "Comparisons do not need advanced grammar to start.",
-        "Use adjective pairs often.",
-        "Practice with size, speed, and preference.",
-      ],
-      examples: [
-        { label: "더 커요", value: "deo keoyo", meaning: "is bigger / more big" },
-        { label: "더 좋아요", value: "deo joayo", meaning: "is better / like more" },
-        { label: "작아요", value: "jagayo", meaning: "is small" },
-      ],
-      challengePrompt: "Which phrase means is better / like more?",
-      choices: ["더 좋아요", "더 커요", "작아요"],
-      answer: "더 좋아요",
-    },
-    {
-      title: "Speaking naturally",
-      subtitle: "Use conversation fillers and reactions",
-      lessonTitle: "Natural reactions",
-      lessonIntro: "Small reaction words can make your speaking sound more human and relaxed.",
-      notes: [
-        "Natural reactions create smoother conversation rhythm.",
-        "Use them lightly, not in every line.",
-        "Listen for tone and emotion.",
-      ],
-      examples: [
-        { label: "정말요?", value: "jeongmallyo?", meaning: "really?" },
-        { label: "괜찮아요", value: "gwaenchanayo", meaning: "it's okay" },
-        { label: "맞아요", value: "majayo", meaning: "that's right" },
-      ],
-      challengePrompt: "Which phrase means really?",
-      choices: ["정말요?", "맞아요", "괜찮아요"],
-      answer: "정말요?",
-    },
-    {
-      title: "Reading practice",
-      subtitle: "Read short useful chunks",
-      lessonTitle: "Short reading lines",
-      lessonIntro: "You are now ready to read small chunks with more confidence and less letter-by-letter effort.",
-      notes: [
-        "Read for meaning first, not perfect speed.",
-        "Circle back to pronunciation after you understand.",
-        "Use familiar vocabulary wherever possible.",
-      ],
-      examples: [
-        { label: "오늘은 학교에 가요", value: "oneureun hakgyoe gayo", meaning: "today I go to school" },
-        { label: "저는 물을 마셔요", value: "jeoneun mureul masyeoyo", meaning: "I drink water" },
-        { label: "친구를 만나요", value: "chingureul mannayo", meaning: "I meet a friend" },
-      ],
-      challengePrompt: "Which line means I drink water?",
-      choices: ["저는 물을 마셔요", "친구를 만나요", "오늘은 학교에 가요"],
-      answer: "저는 물을 마셔요",
-    },
-    {
-      title: "Conversation review",
-      subtitle: "Pull together the most important patterns",
-      lessonTitle: "Conversation recap",
-      lessonIntro: "This lesson helps you review the key pieces you need for a basic beginner conversation.",
-      notes: [
-        "Use greetings, identity, questions, and polite responses together.",
-        "Do not chase perfection; aim for confident clarity.",
-        "Recycling patterns is a strength, not a weakness.",
-      ],
-      examples: [
-        { label: "안녕하세요", value: "annyeonghaseyo", meaning: "hello" },
-        { label: "저는 학생이에요", value: "jeoneun haksaengieyo", meaning: "I am a student" },
-        { label: "어디에 가요?", value: "eodie gayo?", meaning: "where are you going?" },
-      ],
-      challengePrompt: "Which sentence is a polite self-introduction?",
-      choices: ["저는 학생이에요", "어디에 가요?", "안녕하세요"],
-      answer: "저는 학생이에요",
-    },
-    {
-      title: "Beginner checkpoint",
-      subtitle: "Check your first full learning block",
-      lessonTitle: "Beginner checkpoint",
-      lessonIntro: "You have covered a full beginner block. This checkpoint helps you confirm the essentials.",
-      notes: [
-        "Review beats rushing ahead.",
-        "Notice which areas still feel slow.",
-        "Use weak points to guide the next round of practice.",
-      ],
-      examples: [
-        { label: "Hangul", value: "script confidence", meaning: "recognize common letters and blocks" },
-        { label: "Words", value: "starter vocabulary", meaning: "greetings, people, places, food" },
-        { label: "Grammar", value: "basic markers", meaning: "topic, subject, object, location" },
-      ],
-      challengePrompt: "What should you do after a checkpoint?",
-      choices: ["Review weak spots", "Ignore mistakes", "Skip all repetition"],
-      answer: "Review weak spots",
-    },
-  ]),
+type CourseUnit = {
+  category: "Letters" | "Grammar" | "Words" | "Phrases" | "Sentences" | "Conversation";
+  title: string;
+  goal: string;
+  rule: string;
+  examples: LessonExample[];
 };
 
-function createGenericCourse(languageName: string): CourseBlueprint {
-  const seeds: StageSeed[] = [
+const daySkills = [
+  "Learn",
+  "Recognize",
+  "Meaning",
+  "Use it",
+  "Build",
+  "Speak",
+  "Review",
+];
+
+const koreanUnits: CourseUnit[] = [
+  {
+    category: "Letters",
+    title: "Basic consonants 1",
+    goal: "recognize the first Korean consonants",
+    rule: "Hangul consonants carry the starting sound of a syllable block.",
+    examples: [
+      { label: "ㄱ", value: "g / k", meaning: "soft g at the start, k-like at the end" },
+      { label: "ㄴ", value: "n", meaning: "n sound" },
+      { label: "ㅁ", value: "m", meaning: "m sound" },
+    ],
+  },
+  {
+    category: "Letters",
+    title: "Basic consonants 2",
+    goal: "add more common Korean consonants",
+    rule: "Some consonants sound softer at the start and sharper at the end.",
+    examples: [
+      { label: "ㄷ", value: "d / t", meaning: "soft d or final t sound" },
+      { label: "ㅂ", value: "b / p", meaning: "soft b or final p sound" },
+      { label: "ㅅ", value: "s", meaning: "s sound" },
+    ],
+  },
+  {
+    category: "Letters",
+    title: "Basic vowels 1",
+    goal: "read the first vowel shapes",
+    rule: "Korean vowels have clear mouth positions and combine with consonants.",
+    examples: [
+      { label: "ㅏ", value: "a", meaning: "open a sound" },
+      { label: "ㅓ", value: "eo", meaning: "back eo sound" },
+      { label: "ㅗ", value: "o", meaning: "rounded o sound" },
+    ],
+  },
+  {
+    category: "Letters",
+    title: "Basic vowels 2",
+    goal: "complete the starter vowel set",
+    rule: "Vowels may sit beside or below the first consonant in a block.",
+    examples: [
+      { label: "ㅜ", value: "u", meaning: "rounded u sound" },
+      { label: "ㅡ", value: "eu", meaning: "flat eu sound" },
+      { label: "ㅣ", value: "i", meaning: "clear i sound" },
+    ],
+  },
+  {
+    category: "Letters",
+    title: "Syllable blocks",
+    goal: "combine letters into readable blocks",
+    rule: "Read Korean blocks as consonant plus vowel, then final consonant if present.",
+    examples: [
+      { label: "가", value: "ga", meaning: "ㄱ + ㅏ" },
+      { label: "나", value: "na", meaning: "ㄴ + ㅏ" },
+      { label: "무", value: "mu", meaning: "ㅁ + ㅜ" },
+    ],
+  },
+  {
+    category: "Letters",
+    title: "Final consonants",
+    goal: "notice final sounds at the bottom of blocks",
+    rule: "A final consonant, called batchim, closes the syllable sound.",
+    examples: [
+      { label: "산", value: "san", meaning: "mountain; ㄴ closes the block" },
+      { label: "집", value: "jip", meaning: "home; ㅂ closes the block" },
+      { label: "밥", value: "bap", meaning: "rice or meal; final ㅂ sounds p-like" },
+    ],
+  },
+  {
+    category: "Grammar",
+    title: "Nouns",
+    goal: "understand nouns as people, places, and things",
+    rule: "Korean nouns do not change for singular and plural in most beginner sentences.",
+    examples: [
+      { label: "사람", value: "saram", meaning: "person" },
+      { label: "학교", value: "hakgyo", meaning: "school" },
+      { label: "책", value: "chaek", meaning: "book" },
+    ],
+  },
+  {
+    category: "Grammar",
+    title: "Pronouns",
+    goal: "refer to yourself and others politely",
+    rule: "Korean often drops pronouns when the meaning is already clear.",
+    examples: [
+      { label: "저", value: "jeo", meaning: "I / me, polite" },
+      { label: "나", value: "na", meaning: "I / me, casual" },
+      { label: "우리", value: "uri", meaning: "we / our" },
+    ],
+  },
+  {
+    category: "Grammar",
+    title: "Topic marker 은 / 는",
+    goal: "say what the sentence is about",
+    rule: "은 / 는 marks the topic, like 'as for' something.",
+    examples: [
+      { label: "저는", value: "jeoneun", meaning: "as for me" },
+      { label: "오늘은", value: "oneureun", meaning: "as for today" },
+      { label: "학교는", value: "hakgyoneun", meaning: "as for school" },
+    ],
+  },
+  {
+    category: "Grammar",
+    title: "Subject marker 이 / 가",
+    goal: "show who or what performs the action",
+    rule: "이 / 가 marks the subject and often highlights new information.",
+    examples: [
+      { label: "비가 와요", value: "biga wayo", meaning: "it rains" },
+      { label: "친구가 와요", value: "chinguga wayo", meaning: "a friend comes" },
+      { label: "책이 있어요", value: "chaegi isseoyo", meaning: "there is a book" },
+    ],
+  },
+  {
+    category: "Grammar",
+    title: "Object marker 을 / 를",
+    goal: "connect an action to the thing receiving it",
+    rule: "을 / 를 marks the object of an action verb.",
+    examples: [
+      { label: "책을 읽어요", value: "chaegeul ilgeoyo", meaning: "read a book" },
+      { label: "물을 마셔요", value: "mureul masyeoyo", meaning: "drink water" },
+      { label: "영화를 봐요", value: "yeonghwareul bwayo", meaning: "watch a movie" },
+    ],
+  },
+  {
+    category: "Grammar",
+    title: "Verbs",
+    goal: "use action words in polite present tense",
+    rule: "Many beginner verbs end with 요 in polite present speech.",
+    examples: [
+      { label: "가요", value: "gayo", meaning: "go" },
+      { label: "먹어요", value: "meogeoyo", meaning: "eat" },
+      { label: "봐요", value: "bwayo", meaning: "see / watch" },
+    ],
+  },
+  {
+    category: "Grammar",
+    title: "Adjectives",
+    goal: "describe nouns with Korean descriptive verbs",
+    rule: "Korean adjectives behave like descriptive verbs and can end sentences.",
+    examples: [
+      { label: "좋아요", value: "joayo", meaning: "is good" },
+      { label: "커요", value: "keoyo", meaning: "is big" },
+      { label: "작아요", value: "jagayo", meaning: "is small" },
+    ],
+  },
+  {
+    category: "Grammar",
+    title: "Adverbs",
+    goal: "describe how an action happens",
+    rule: "Adverbs usually come before the verb they describe.",
+    examples: [
+      { label: "빨리 가요", value: "ppalli gayo", meaning: "go quickly" },
+      { label: "천천히 말해요", value: "cheoncheonhi malhaeyo", meaning: "speak slowly" },
+      { label: "잘 해요", value: "jal haeyo", meaning: "do well" },
+    ],
+  },
+  {
+    category: "Grammar",
+    title: "Location marker 에",
+    goal: "say where or when something happens",
+    rule: "에 marks many places and time points.",
+    examples: [
+      { label: "학교에 가요", value: "hakgyoe gayo", meaning: "go to school" },
+      { label: "집에 있어요", value: "jibe isseoyo", meaning: "am at home" },
+      { label: "세 시에 만나요", value: "se sie mannayo", meaning: "meet at three o'clock" },
+    ],
+  },
+  {
+    category: "Grammar",
+    title: "Negation",
+    goal: "make simple negative sentences",
+    rule: "안 before a verb often makes the sentence negative.",
+    examples: [
+      { label: "안 가요", value: "an gayo", meaning: "do not go" },
+      { label: "안 먹어요", value: "an meogeoyo", meaning: "do not eat" },
+      { label: "없어요", value: "eopseoyo", meaning: "there is not / do not have" },
+    ],
+  },
+  {
+    category: "Grammar",
+    title: "Questions",
+    goal: "ask simple what, who, and where questions",
+    rule: "Question words sit where the answer would appear.",
+    examples: [
+      { label: "뭐예요?", value: "mwoyeyo?", meaning: "what is it?" },
+      { label: "누구예요?", value: "nuguyeyo?", meaning: "who is it?" },
+      { label: "어디예요?", value: "eodiyeyo?", meaning: "where is it?" },
+    ],
+  },
+  {
+    category: "Grammar",
+    title: "Past tense",
+    goal: "talk about completed actions",
+    rule: "았 / 었 often marks past tense in polite speech.",
+    examples: [
+      { label: "갔어요", value: "gasseoyo", meaning: "went" },
+      { label: "먹었어요", value: "meogeosseoyo", meaning: "ate" },
+      { label: "봤어요", value: "bwasseoyo", meaning: "saw / watched" },
+    ],
+  },
+  {
+    category: "Grammar",
+    title: "Future plans",
+    goal: "say what you will do",
+    rule: "Verb stem plus ㄹ / 을 거예요 can express a future plan.",
+    examples: [
+      { label: "갈 거예요", value: "gal geoyeyo", meaning: "will go" },
+      { label: "공부할 거예요", value: "gongbuhal geoyeyo", meaning: "will study" },
+      { label: "만날 거예요", value: "mannal geoyeyo", meaning: "will meet" },
+    ],
+  },
+  {
+    category: "Words",
+    title: "Greetings and polite words",
+    goal: "connect common words to their meanings",
+    rule: "Learn high-frequency words as sound plus meaning, not spelling alone.",
+    examples: [
+      { label: "안녕하세요", value: "annyeonghaseyo", meaning: "hello" },
+      { label: "감사합니다", value: "gamsahamnida", meaning: "thank you" },
+      { label: "죄송합니다", value: "joesonghamnida", meaning: "sorry" },
+    ],
+  },
+  {
+    category: "Words",
+    title: "People words",
+    goal: "remember words for people and roles",
+    rule: "Pair each noun with a real image or person.",
+    examples: [
+      { label: "학생", value: "haksaeng", meaning: "student" },
+      { label: "선생님", value: "seonsaengnim", meaning: "teacher" },
+      { label: "친구", value: "chingu", meaning: "friend" },
+    ],
+  },
+  {
+    category: "Words",
+    title: "Family words",
+    goal: "name close family members",
+    rule: "Family words can change by speaker, so start with common beginner forms.",
+    examples: [
+      { label: "엄마", value: "eomma", meaning: "mom" },
+      { label: "아빠", value: "appa", meaning: "dad" },
+      { label: "동생", value: "dongsaeng", meaning: "younger sibling" },
+    ],
+  },
+  {
+    category: "Words",
+    title: "Place words",
+    goal: "recognize everyday locations",
+    rule: "Place nouns become useful quickly with 에 and 가요.",
+    examples: [
+      { label: "집", value: "jip", meaning: "home" },
+      { label: "학교", value: "hakgyo", meaning: "school" },
+      { label: "역", value: "yeok", meaning: "station" },
+    ],
+  },
+  {
+    category: "Words",
+    title: "Food and drinks",
+    goal: "learn useful eating and drinking words",
+    rule: "Food nouns pair well with 먹어요, 마셔요, and 주세요.",
+    examples: [
+      { label: "물", value: "mul", meaning: "water" },
+      { label: "밥", value: "bap", meaning: "rice / meal" },
+      { label: "커피", value: "keopi", meaning: "coffee" },
+    ],
+  },
+  {
+    category: "Words",
+    title: "Time words",
+    goal: "say when something happens",
+    rule: "Time words make tense and routine sentences clearer.",
+    examples: [
+      { label: "오늘", value: "oneul", meaning: "today" },
+      { label: "내일", value: "naeil", meaning: "tomorrow" },
+      { label: "어제", value: "eoje", meaning: "yesterday" },
+    ],
+  },
+  {
+    category: "Words",
+    title: "Number words",
+    goal: "count small everyday sets",
+    rule: "Practice numbers aloud with rhythm.",
+    examples: [
+      { label: "하나", value: "hana", meaning: "one" },
+      { label: "둘", value: "dul", meaning: "two" },
+      { label: "셋", value: "set", meaning: "three" },
+    ],
+  },
+  {
+    category: "Words",
+    title: "Weather words",
+    goal: "describe the day outside",
+    rule: "Weather words often form complete short sentences.",
+    examples: [
+      { label: "비", value: "bi", meaning: "rain" },
+      { label: "눈", value: "nun", meaning: "snow" },
+      { label: "날씨", value: "nalssi", meaning: "weather" },
+    ],
+  },
+  {
+    category: "Words",
+    title: "Feeling words",
+    goal: "name simple emotions and conditions",
+    rule: "Feeling words help you answer how you are.",
+    examples: [
+      { label: "기뻐요", value: "gippeoyo", meaning: "happy" },
+      { label: "슬퍼요", value: "seulpeoyo", meaning: "sad" },
+      { label: "피곤해요", value: "pigonhaeyo", meaning: "tired" },
+    ],
+  },
+  {
+    category: "Words",
+    title: "Travel words",
+    goal: "understand basic movement and direction words",
+    rule: "Travel words become phrases with where and please.",
+    examples: [
+      { label: "왼쪽", value: "oenjjok", meaning: "left" },
+      { label: "오른쪽", value: "oreunjjok", meaning: "right" },
+      { label: "여기", value: "yeogi", meaning: "here" },
+    ],
+  },
+  {
+    category: "Phrases",
+    title: "Greeting phrases",
+    goal: "use whole polite chunks naturally",
+    rule: "Phrases are remembered faster when practiced with tone.",
+    examples: [
+      { label: "안녕하세요", value: "annyeonghaseyo", meaning: "hello" },
+      { label: "잘 지내요?", value: "jal jinaeyo?", meaning: "how are you?" },
+      { label: "또 봐요", value: "tto bwayo", meaning: "see you again" },
+    ],
+  },
+  {
+    category: "Phrases",
+    title: "Self-introduction phrases",
+    goal: "introduce your name and role",
+    rule: "저는 + noun/name + 이에요/예요 makes a basic introduction.",
+    examples: [
+      { label: "저는 학생이에요", value: "jeoneun haksaengieyo", meaning: "I am a student" },
+      { label: "저는 민지예요", value: "jeoneun Minjiyeyo", meaning: "I am Minji" },
+      { label: "한국어를 배워요", value: "hangugeoreul baewoyo", meaning: "I learn Korean" },
+    ],
+  },
+  {
+    category: "Phrases",
+    title: "Request phrases",
+    goal: "ask politely for help or items",
+    rule: "주세요 means please give or please do for me.",
+    examples: [
+      { label: "물 주세요", value: "mul juseyo", meaning: "water, please" },
+      { label: "도와주세요", value: "dowajuseyo", meaning: "please help me" },
+      { label: "천천히 말해주세요", value: "cheoncheonhi malhaejuseyo", meaning: "please speak slowly" },
+    ],
+  },
+  {
+    category: "Phrases",
+    title: "Shopping phrases",
+    goal: "ask price and choose an item",
+    rule: "이거 means this thing and works well in shopping phrases.",
+    examples: [
+      { label: "얼마예요?", value: "eolmayeyo?", meaning: "how much is it?" },
+      { label: "이거 주세요", value: "igeo juseyo", meaning: "this one, please" },
+      { label: "비싸요", value: "bissayo", meaning: "it is expensive" },
+    ],
+  },
+  {
+    category: "Phrases",
+    title: "Direction phrases",
+    goal: "ask where things are",
+    rule: "어디예요 asks where something is.",
+    examples: [
+      { label: "역이 어디예요?", value: "yeogi eodiyeyo?", meaning: "where is the station?" },
+      { label: "왼쪽이에요", value: "oenjjogieyo", meaning: "it is on the left" },
+      { label: "오른쪽이에요", value: "oreunjjogieyo", meaning: "it is on the right" },
+    ],
+  },
+  {
+    category: "Phrases",
+    title: "Daily routine phrases",
+    goal: "talk about common daily actions",
+    rule: "Time phrase plus action creates a useful routine phrase.",
+    examples: [
+      { label: "아침에 공부해요", value: "achime gongbuhaeyo", meaning: "I study in the morning" },
+      { label: "밤에 자요", value: "bame jayo", meaning: "I sleep at night" },
+      { label: "학교에 가요", value: "hakgyoe gayo", meaning: "I go to school" },
+    ],
+  },
+  {
+    category: "Phrases",
+    title: "Like and dislike phrases",
+    goal: "share preferences",
+    rule: "Noun + 을/를 좋아해요 means I like that noun.",
+    examples: [
+      { label: "커피를 좋아해요", value: "keopireul joahaeyo", meaning: "I like coffee" },
+      { label: "비를 싫어해요", value: "bireul silheohaeyo", meaning: "I dislike rain" },
+      { label: "음악을 좋아해요", value: "eumageul joahaeyo", meaning: "I like music" },
+    ],
+  },
+  {
+    category: "Phrases",
+    title: "Health phrases",
+    goal: "say how your body feels",
+    rule: "Short health phrases are practical and should stay polite.",
+    examples: [
+      { label: "아파요", value: "apayo", meaning: "I am sick / it hurts" },
+      { label: "괜찮아요", value: "gwaenchanayo", meaning: "I am okay" },
+      { label: "피곤해요", value: "pigonhaeyo", meaning: "I am tired" },
+    ],
+  },
+  {
+    category: "Sentences",
+    title: "Basic sentence order",
+    goal: "make Korean sentences in subject-object-verb order",
+    rule: "A common Korean order is subject + object + verb.",
+    examples: [
+      { label: "저는 물을 마셔요", value: "jeoneun mureul masyeoyo", meaning: "I drink water" },
+      { label: "저는 책을 읽어요", value: "jeoneun chaegeul ilgeoyo", meaning: "I read a book" },
+      { label: "친구가 영화를 봐요", value: "chinguga yeonghwareul bwayo", meaning: "my friend watches a movie" },
+    ],
+  },
+  {
+    category: "Sentences",
+    title: "Noun sentence with 이에요",
+    goal: "say what something or someone is",
+    rule: "Noun + 이에요/예요 means is/am/are.",
+    examples: [
+      { label: "저는 학생이에요", value: "jeoneun haksaengieyo", meaning: "I am a student" },
+      { label: "이거는 책이에요", value: "igeoneun chaegieyo", meaning: "this is a book" },
+      { label: "여기는 학교예요", value: "yeogineun hakgyoyeyo", meaning: "this place is a school" },
+    ],
+  },
+  {
+    category: "Sentences",
+    title: "Action sentences",
+    goal: "make complete action sentences",
+    rule: "Use object marker 을/를 before action verbs when needed.",
+    examples: [
+      { label: "저는 밥을 먹어요", value: "jeoneun babeul meogeoyo", meaning: "I eat rice/a meal" },
+      { label: "친구가 커피를 마셔요", value: "chinguga keopireul masyeoyo", meaning: "a friend drinks coffee" },
+      { label: "학생이 한국어를 배워요", value: "haksaengi hangugeoreul baewoyo", meaning: "a student learns Korean" },
+    ],
+  },
+  {
+    category: "Sentences",
+    title: "Descriptive sentences",
+    goal: "describe things with adjectives",
+    rule: "Korean descriptive words can finish a sentence directly.",
+    examples: [
+      { label: "책이 좋아요", value: "chaegi joayo", meaning: "the book is good" },
+      { label: "집이 커요", value: "jibi keoyo", meaning: "the house is big" },
+      { label: "커피가 뜨거워요", value: "keopiga tteugeowoyo", meaning: "the coffee is hot" },
+    ],
+  },
+  {
+    category: "Sentences",
+    title: "Negative sentences",
+    goal: "say what you do not do",
+    rule: "Put 안 before many verbs to make a simple negative.",
+    examples: [
+      { label: "저는 안 가요", value: "jeoneun an gayo", meaning: "I do not go" },
+      { label: "물을 안 마셔요", value: "mureul an masyeoyo", meaning: "I do not drink water" },
+      { label: "시간이 없어요", value: "sigani eopseoyo", meaning: "I do not have time" },
+    ],
+  },
+  {
+    category: "Sentences",
+    title: "Question sentences",
+    goal: "turn sentence patterns into questions",
+    rule: "A rising tone and question word can make a Korean question.",
+    examples: [
+      { label: "어디에 가요?", value: "eodie gayo?", meaning: "where are you going?" },
+      { label: "뭐를 먹어요?", value: "mworeul meogeoyo?", meaning: "what do you eat?" },
+      { label: "누구를 만나요?", value: "nugureul mannayo?", meaning: "who do you meet?" },
+    ],
+  },
+  {
+    category: "Sentences",
+    title: "Past sentences",
+    goal: "say what happened before now",
+    rule: "Use past verb forms with time words like yesterday.",
+    examples: [
+      { label: "어제 학교에 갔어요", value: "eoje hakgyoe gasseoyo", meaning: "I went to school yesterday" },
+      { label: "밥을 먹었어요", value: "babeul meogeosseoyo", meaning: "I ate a meal" },
+      { label: "영화를 봤어요", value: "yeonghwareul bwasseoyo", meaning: "I watched a movie" },
+    ],
+  },
+  {
+    category: "Sentences",
+    title: "Future sentences",
+    goal: "say plans clearly",
+    rule: "Future plan forms often pair with tomorrow or later.",
+    examples: [
+      { label: "내일 공부할 거예요", value: "naeil gongbuhal geoyeyo", meaning: "I will study tomorrow" },
+      { label: "친구를 만날 거예요", value: "chingureul mannal geoyeyo", meaning: "I will meet a friend" },
+      { label: "집에 갈 거예요", value: "jibe gal geoyeyo", meaning: "I will go home" },
+    ],
+  },
+  {
+    category: "Sentences",
+    title: "Connected sentences",
+    goal: "join ideas with and, but, and so",
+    rule: "Connectors help two short ideas become one clearer message.",
+    examples: [
+      { label: "공부해요 그리고 자요", value: "gongbuhaeyo geurigo jayo", meaning: "I study and sleep" },
+      { label: "가고 싶어요 하지만 바빠요", value: "gago sipeoyo hajiman bappayo", meaning: "I want to go but I am busy" },
+      { label: "비가 와요 그래서 안 가요", value: "biga wayo geuraeseo an gayo", meaning: "it rains, so I do not go" },
+    ],
+  },
+  {
+    category: "Sentences",
+    title: "Proper sentence practice",
+    goal: "choose the right order, marker, and ending",
+    rule: "A strong beginner sentence has a clear noun, marker, verb, and polite ending.",
+    examples: [
+      { label: "저는 한국어를 배워요", value: "jeoneun hangugeoreul baewoyo", meaning: "I learn Korean" },
+      { label: "친구가 집에 있어요", value: "chinguga jibe isseoyo", meaning: "my friend is at home" },
+      { label: "오늘은 날씨가 좋아요", value: "oneureun nalssiga joayo", meaning: "as for today, the weather is good" },
+    ],
+  },
+  {
+    category: "Conversation",
+    title: "Mini conversation 1",
+    goal: "combine greetings and introductions",
+    rule: "Conversation starts with short, polite, reusable lines.",
+    examples: [
+      { label: "안녕하세요", value: "annyeonghaseyo", meaning: "hello" },
+      { label: "저는 학생이에요", value: "jeoneun haksaengieyo", meaning: "I am a student" },
+      { label: "만나서 반가워요", value: "mannaseo bangawoyo", meaning: "nice to meet you" },
+    ],
+  },
+  {
+    category: "Conversation",
+    title: "Mini conversation 2",
+    goal: "ask and answer simple questions",
+    rule: "Short question-answer pairs build speaking confidence.",
+    examples: [
+      { label: "어디에 가요?", value: "eodie gayo?", meaning: "where are you going?" },
+      { label: "학교에 가요", value: "hakgyoe gayo", meaning: "I go to school" },
+      { label: "뭐를 먹어요?", value: "mworeul meogeoyo?", meaning: "what do you eat?" },
+    ],
+  },
+  {
+    category: "Conversation",
+    title: "Mini conversation 3",
+    goal: "handle requests and help",
+    rule: "Polite request phrases should be short and direct.",
+    examples: [
+      { label: "도와주세요", value: "dowajuseyo", meaning: "please help me" },
+      { label: "천천히 말해주세요", value: "cheoncheonhi malhaejuseyo", meaning: "please speak slowly" },
+      { label: "괜찮아요", value: "gwaenchanayo", meaning: "it is okay" },
+    ],
+  },
+  {
+    category: "Conversation",
+    title: "Mini conversation 4",
+    goal: "talk about daily life",
+    rule: "Daily-life conversations reuse time, place, and action sentences.",
+    examples: [
+      { label: "오늘 뭐 해요?", value: "oneul mwo haeyo?", meaning: "what are you doing today?" },
+      { label: "공부해요", value: "gongbuhaeyo", meaning: "I study" },
+      { label: "친구를 만나요", value: "chingureul mannayo", meaning: "I meet a friend" },
+    ],
+  },
+  {
+    category: "Conversation",
+    title: "Beginner review",
+    goal: "review letters, grammar, words, phrases, and sentences",
+    rule: "Review weak spots before moving into the next level.",
+    examples: [
+      { label: "Letters", value: "Hangul", meaning: "read syllable blocks" },
+      { label: "Grammar", value: "markers and verbs", meaning: "make sentence structure clear" },
+      { label: "Sentences", value: "full meaning", meaning: "communicate complete thoughts" },
+    ],
+  },
+];
+
+const languageUnits: Record<string, CourseUnit[]> = {
+  zh: [
     {
-      title: "Script or sound system 1",
-      subtitle: "Meet the basic symbols or sound patterns",
-      lessonTitle: `${languageName} sounds and symbols`,
-      lessonIntro: `Start by getting comfortable with how ${languageName} looks and sounds.`,
-      notes: [
-        "Focus on a few core sounds at a time.",
-        "Repeat aloud before worrying about speed.",
-        "Use pronunciation support as a bridge, not the final goal.",
-      ],
+      category: "Letters",
+      title: "Pinyin initials",
+      goal: "recognize Chinese starting sounds before reading characters",
+      rule: "Pinyin uses Roman letters to show Mandarin pronunciation.",
       examples: [
-        { label: "Sound 1", value: languageName, meaning: "listen closely to the target sound" },
-        { label: "Sound 2", value: languageName, meaning: "notice mouth position and rhythm" },
-        { label: "Symbol 1", value: languageName, meaning: "connect the written form to the sound" },
+        { label: "b", value: "b", meaning: "unaspirated b-like starting sound" },
+        { label: "p", value: "p", meaning: "aspirated p sound with a puff of air" },
+        { label: "m", value: "m", meaning: "m starting sound" },
       ],
-      challengePrompt: "What should you focus on first?",
-      choices: ["Core sounds", "Long speeches", "Rare vocabulary"],
-      answer: "Core sounds",
     },
     {
-      title: "Script or sound system 2",
-      subtitle: "Reinforce reading and pronunciation",
-      lessonTitle: `${languageName} reading foundations`,
-      lessonIntro: `This lesson strengthens early recognition and pronunciation in ${languageName}.`,
-      notes: [
-        "Short repetition is better than long cramming.",
-        "Keep linking the written form to the spoken sound.",
-        "Stay consistent with a few patterns at a time.",
-      ],
+      category: "Letters",
+      title: "Pinyin finals",
+      goal: "read common Chinese vowel endings",
+      rule: "A pinyin syllable usually combines an initial, final, and tone.",
       examples: [
-        { label: "Pattern 1", value: languageName, meaning: "repeat a simple sound chunk" },
-        { label: "Pattern 2", value: languageName, meaning: "hear the rhythm and stress" },
-        { label: "Pattern 3", value: languageName, meaning: "connect reading to meaning" },
+        { label: "a", value: "a", meaning: "open a sound" },
+        { label: "ai", value: "eye", meaning: "final as in love 爱 ai" },
+        { label: "ao", value: "ow", meaning: "final as in good 好 hao" },
       ],
-      challengePrompt: "What helps early pronunciation most?",
-      choices: ["Short repetition", "Skipping practice", "Memorizing only rules"],
-      answer: "Short repetition",
     },
     {
-      title: "Greetings",
-      subtitle: "Open conversations well",
-      lessonTitle: `${languageName} greetings`,
-      lessonIntro: "Move into real words and phrases you can use right away.",
-      notes: [
-        "Greeting chunks are better learned as complete expressions.",
-        "Polite forms are especially useful for beginners.",
-        "Use the same phrase often until it feels natural.",
-      ],
+      category: "Letters",
+      title: "Tones",
+      goal: "hear how tone changes meaning",
+      rule: "Mandarin tones are part of the word, not decoration.",
       examples: [
-        { label: "Hello", value: languageName, meaning: "open a conversation politely" },
-        { label: "Goodbye", value: languageName, meaning: "close a conversation clearly" },
-        { label: "Nice to meet you", value: languageName, meaning: "use in introductions" },
+        { label: "mā", value: "high flat tone", meaning: "mother" },
+        { label: "má", value: "rising tone", meaning: "hemp / numb" },
+        { label: "mǎ", value: "falling-rising tone", meaning: "horse" },
       ],
-      challengePrompt: "What is best for a beginner to memorize first?",
-      choices: ["Useful greeting chunks", "Rare expressions", "Slang only"],
-      answer: "Useful greeting chunks",
     },
     {
-      title: "Polite words",
-      subtitle: "Use yes, no, sorry, thank you",
-      lessonTitle: `${languageName} polite vocabulary`,
-      lessonIntro: "These everyday words show up everywhere and help you sound more natural.",
-      notes: [
-        "High-frequency polite words deserve lots of repetition.",
-        "Pair tone with the phrase.",
-        "Use them in tiny role-play lines.",
-      ],
+      category: "Letters",
+      title: "Core characters",
+      goal: "connect characters to sound and meaning",
+      rule: "Chinese characters represent meaning and are learned with pronunciation.",
       examples: [
-        { label: "Thank you", value: languageName, meaning: "use for gratitude" },
-        { label: "Sorry", value: languageName, meaning: "use for apology" },
-        { label: "Yes", value: languageName, meaning: "basic confirmation" },
+        { label: "我", value: "wǒ", meaning: "I / me" },
+        { label: "你", value: "nǐ", meaning: "you" },
+        { label: "好", value: "hǎo", meaning: "good" },
       ],
-      challengePrompt: "What kind of words matter early?",
-      choices: ["Useful polite words", "Technical terms", "Rare idioms"],
-      answer: "Useful polite words",
     },
     {
-      title: "People words",
-      subtitle: "Talk about yourself and others",
-      lessonTitle: `${languageName} people and identity words`,
-      lessonIntro: "Build vocabulary around people, roles, and identity.",
-      notes: [
-        "People words combine easily with self-introduction patterns.",
-        "Start with student, friend, and person-level nouns.",
-        "Use them in real mini-sentences.",
-      ],
+      category: "Grammar",
+      title: "Nouns",
+      goal: "use simple Chinese people and thing words",
+      rule: "Chinese nouns do not change form for singular or plural.",
       examples: [
-        { label: "Student", value: languageName, meaning: "common beginner role word" },
-        { label: "Friend", value: languageName, meaning: "useful social word" },
-        { label: "Teacher", value: languageName, meaning: "high-frequency people word" },
+        { label: "人", value: "rén", meaning: "person" },
+        { label: "书", value: "shū", meaning: "book" },
+        { label: "学校", value: "xuéxiào", meaning: "school" },
       ],
-      challengePrompt: "Which vocabulary group is useful for self-introduction?",
-      choices: ["People words", "Weather vocabulary", "Advanced legal terms"],
-      answer: "People words",
     },
     {
-      title: "Places",
-      subtitle: "Talk about where things are",
-      lessonTitle: `${languageName} place vocabulary`,
-      lessonIntro: "Location vocabulary helps you ask and answer practical questions.",
-      notes: [
-        "Place words work well with travel questions.",
-        "Practice them with go, come, and stay patterns.",
-        "Visual memory helps a lot here.",
-      ],
+      category: "Grammar",
+      title: "Verbs",
+      goal: "use common action words without conjugation",
+      rule: "Chinese verbs do not change by person or tense.",
       examples: [
-        { label: "School", value: languageName, meaning: "common everyday place" },
-        { label: "Home", value: languageName, meaning: "high-frequency location word" },
-        { label: "Station", value: languageName, meaning: "travel-related place word" },
+        { label: "去", value: "qù", meaning: "go" },
+        { label: "吃", value: "chī", meaning: "eat" },
+        { label: "看", value: "kàn", meaning: "look / watch / read" },
       ],
-      challengePrompt: "What do place words help you do?",
-      choices: ["Ask practical questions", "Skip conversation", "Avoid meaning"],
-      answer: "Ask practical questions",
     },
     {
-      title: "Food and drink",
-      subtitle: "Use everyday item words",
-      lessonTitle: `${languageName} food vocabulary`,
-      lessonIntro: "Food words are some of the fastest to become useful in real life.",
-      notes: [
-        "Attach food words to requests and likes.",
-        "Repeat them in restaurant-style mini lines.",
-        "Keep the list short and memorable.",
-      ],
+      category: "Grammar",
+      title: "Adjectives",
+      goal: "describe people and things",
+      rule: "Many Chinese adjectives can act like stative verbs.",
       examples: [
-        { label: "Water", value: languageName, meaning: "high-frequency beginner noun" },
-        { label: "Rice / meal", value: languageName, meaning: "common food base word" },
-        { label: "Coffee", value: languageName, meaning: "useful modern loanword in many languages" },
+        { label: "好", value: "hǎo", meaning: "good" },
+        { label: "大", value: "dà", meaning: "big" },
+        { label: "小", value: "xiǎo", meaning: "small" },
       ],
-      challengePrompt: "What helps food vocabulary stick?",
-      choices: ["Requests and likes", "Ignoring context", "Never repeating"],
-      answer: "Requests and likes",
     },
     {
-      title: "Starter verbs",
-      subtitle: "Use go, eat, see, do",
-      lessonTitle: `${languageName} core verbs`,
-      lessonIntro: "Strong everyday verbs make the biggest difference in early communication.",
-      notes: [
-        "Learn a few verbs deeply instead of many shallowly.",
-        "Use full sentence chunks with each verb.",
-        "Repeat across multiple subjects and objects.",
-      ],
+      category: "Words",
+      title: "Word meanings",
+      goal: "learn useful beginner words with pinyin",
+      rule: "Study character, pinyin, and meaning together.",
       examples: [
-        { label: "Go", value: languageName, meaning: "movement verb" },
-        { label: "Eat", value: languageName, meaning: "basic daily action" },
-        { label: "See", value: languageName, meaning: "watch / look / see pattern" },
+        { label: "水", value: "shuǐ", meaning: "water" },
+        { label: "饭", value: "fàn", meaning: "rice / meal" },
+        { label: "茶", value: "chá", meaning: "tea" },
       ],
-      challengePrompt: "What makes early verbs useful?",
-      choices: ["High frequency and reuse", "Rarity", "Complexity only"],
-      answer: "High frequency and reuse",
     },
     {
-      title: "Describing words",
-      subtitle: "Use basic adjectives",
-      lessonTitle: `${languageName} description words`,
-      lessonIntro: "Descriptions help your speech become more expressive and clear.",
-      notes: [
-        "Use opposite pairs to remember faster.",
-        "Combine one adjective with many nouns.",
-        "Say short complete lines, not isolated words only.",
-      ],
+      category: "Phrases",
+      title: "Greeting phrases",
+      goal: "use polite beginner Chinese phrases",
+      rule: "Chinese phrases can be short and still complete.",
       examples: [
-        { label: "Good", value: languageName, meaning: "positive evaluation" },
-        { label: "Small", value: languageName, meaning: "size adjective" },
-        { label: "Big", value: languageName, meaning: "size adjective contrast" },
+        { label: "你好", value: "nǐ hǎo", meaning: "hello" },
+        { label: "谢谢", value: "xièxie", meaning: "thank you" },
+        { label: "再见", value: "zàijiàn", meaning: "goodbye" },
       ],
-      challengePrompt: "What is a good way to study descriptive words?",
-      choices: ["Opposite pairs", "No context", "Only silence"],
-      answer: "Opposite pairs",
     },
     {
-      title: "Numbers",
-      subtitle: "Count in small sets",
-      lessonTitle: `${languageName} numbers`,
-      lessonIntro: "Numbers are everywhere, so learn them in rhythmic, practical groups.",
-      notes: [
-        "Say numbers aloud in sequence.",
-        "Attach them to real objects.",
-        "Review small groups often.",
-      ],
+      category: "Sentences",
+      title: "Basic sentence order",
+      goal: "make simple Chinese sentences",
+      rule: "A common Chinese order is subject + verb + object.",
       examples: [
-        { label: "One", value: languageName, meaning: "first counting word" },
-        { label: "Two", value: languageName, meaning: "second counting word" },
-        { label: "Three", value: languageName, meaning: "third counting word" },
+        { label: "我喝水", value: "wǒ hē shuǐ", meaning: "I drink water" },
+        { label: "你看书", value: "nǐ kàn shū", meaning: "you read a book" },
+        { label: "他去学校", value: "tā qù xuéxiào", meaning: "he goes to school" },
       ],
-      challengePrompt: "What helps numbers stick best?",
-      choices: ["Rhythm and repetition", "Ignoring them", "Learning 100 at once"],
-      answer: "Rhythm and repetition",
+    },
+  ],
+  ja: [
+    {
+      category: "Letters",
+      title: "Hiragana vowels",
+      goal: "read the first Japanese hiragana",
+      rule: "Hiragana is the main phonetic script for Japanese grammar and native words.",
+      examples: [
+        { label: "あ", value: "a", meaning: "a sound" },
+        { label: "い", value: "i", meaning: "i sound" },
+        { label: "う", value: "u", meaning: "u sound" },
+      ],
     },
     {
-      title: "Basic sentence shape 1",
-      subtitle: "Learn where words usually go",
-      lessonTitle: `${languageName} sentence structure`,
-      lessonIntro: "Early sentence confidence comes from repeating a few safe patterns.",
-      notes: [
-        "Memorize small sentence frames first.",
-        "Swap one word at a time into the frame.",
-        "Do not overcomplicate your first full sentences.",
-      ],
+      category: "Letters",
+      title: "Hiragana k-line",
+      goal: "combine consonant sounds with vowels",
+      rule: "Most hiragana represent a full syllable-like sound.",
       examples: [
-        { label: "Greeting line", value: languageName, meaning: "short and polite" },
-        { label: "Identity line", value: languageName, meaning: "I am ..." },
-        { label: "Question line", value: languageName, meaning: "Where is ...?" },
+        { label: "か", value: "ka", meaning: "ka sound" },
+        { label: "き", value: "ki", meaning: "ki sound" },
+        { label: "く", value: "ku", meaning: "ku sound" },
       ],
-      challengePrompt: "How should beginners build sentence confidence?",
-      choices: ["Use small safe patterns", "Avoid full sentences", "Only memorize isolated nouns"],
-      answer: "Use small safe patterns",
     },
     {
-      title: "Basic sentence shape 2",
-      subtitle: "Expand early sentence frames",
-      lessonTitle: `${languageName} sentence practice`,
-      lessonIntro: "Now grow those sentence patterns with one new piece at a time.",
-      notes: [
-        "Sentence growth should stay controlled and clear.",
-        "Keep one stable frame while changing one word.",
-        "Meaning matters more than complexity.",
-      ],
+      category: "Letters",
+      title: "Katakana basics",
+      goal: "recognize katakana used for loanwords",
+      rule: "Katakana often writes foreign names, borrowed words, and emphasis.",
       examples: [
-        { label: "I am ...", value: languageName, meaning: "identity frame" },
-        { label: "I like ...", value: languageName, meaning: "preference frame" },
-        { label: "Where is ...?", value: languageName, meaning: "travel help frame" },
+        { label: "ア", value: "a", meaning: "katakana a" },
+        { label: "カ", value: "ka", meaning: "katakana ka" },
+        { label: "コーヒー", value: "koohii", meaning: "coffee" },
       ],
-      challengePrompt: "What should stay stable while practicing sentence frames?",
-      choices: ["One core pattern", "Nothing", "Every word changing at once"],
-      answer: "One core pattern",
     },
     {
-      title: "Questions",
-      subtitle: "Ask what, where, who",
-      lessonTitle: `${languageName} question patterns`,
-      lessonIntro: "Question words help you move from passive understanding into real interaction.",
-      notes: [
-        "Keep the rest of the sentence simple.",
-        "Use where, what, and who often.",
-        "Practice with both speaking and reading.",
-      ],
+      category: "Letters",
+      title: "Starter kanji",
+      goal: "connect kanji to meaning and reading",
+      rule: "Kanji carry meaning and often have more than one reading.",
       examples: [
-        { label: "Where?", value: languageName, meaning: "place question" },
-        { label: "What?", value: languageName, meaning: "object / identity question" },
-        { label: "Who?", value: languageName, meaning: "person question" },
+        { label: "人", value: "hito / jin", meaning: "person" },
+        { label: "日", value: "hi / nichi", meaning: "day / sun" },
+        { label: "本", value: "hon", meaning: "book / origin" },
       ],
-      challengePrompt: "What do question words help you do?",
-      choices: ["Start real interaction", "Avoid speaking", "Skip meaning"],
-      answer: "Start real interaction",
     },
     {
-      title: "Self-introduction",
-      subtitle: "Say your name and role",
-      lessonTitle: `${languageName} introductions`,
-      lessonIntro: "This lesson helps you speak about yourself with more confidence.",
-      notes: [
-        "Memorize one clean introduction line.",
-        "Swap in your real name and role.",
-        "Keep the tone polite and calm.",
-      ],
+      category: "Grammar",
+      title: "Nouns",
+      goal: "use simple Japanese nouns",
+      rule: "Japanese nouns do not usually change for singular or plural.",
       examples: [
-        { label: "I am ...", value: languageName, meaning: "name introduction" },
-        { label: "I am a student", value: languageName, meaning: "role introduction" },
-        { label: "I learn this language", value: languageName, meaning: "simple learner identity" },
+        { label: "学生", value: "gakusei", meaning: "student" },
+        { label: "学校", value: "gakkou", meaning: "school" },
+        { label: "水", value: "mizu", meaning: "water" },
       ],
-      challengePrompt: "What should be easy after this lesson?",
-      choices: ["Introducing yourself", "Explaining advanced politics", "Reading novels"],
-      answer: "Introducing yourself",
     },
     {
-      title: "Daily routines",
-      subtitle: "Talk about your normal day",
-      lessonTitle: `${languageName} routine language`,
-      lessonIntro: "Routine language makes daily conversation much easier.",
-      notes: [
-        "Use time words plus actions.",
-        "Routine sentences are perfect verb practice.",
-        "Keep them short and clear.",
-      ],
+      category: "Grammar",
+      title: "Particles は and を",
+      goal: "mark topic and object clearly",
+      rule: "は marks the topic; を marks the object of an action.",
       examples: [
-        { label: "In the morning", value: languageName, meaning: "time phrase for routine speech" },
-        { label: "I study", value: languageName, meaning: "daily action frame" },
-        { label: "At night", value: languageName, meaning: "end-of-day time phrase" },
+        { label: "私は", value: "watashi wa", meaning: "as for me" },
+        { label: "水を", value: "mizu o", meaning: "water as object" },
+        { label: "本を", value: "hon o", meaning: "book as object" },
       ],
-      challengePrompt: "What makes routine language useful?",
-      choices: ["Time plus action", "Random nouns only", "No repetition"],
-      answer: "Time plus action",
     },
     {
-      title: "Likes and dislikes",
-      subtitle: "Express your preferences",
-      lessonTitle: `${languageName} preferences`,
-      lessonIntro: "Preference patterns are common, personal, and easy to reuse.",
-      notes: [
-        "Use food, music, weather, or hobbies for practice.",
-        "Repeat the same structure with many nouns.",
-        "Speak it as a full thought, not a fragment.",
-      ],
+      category: "Grammar",
+      title: "Verbs",
+      goal: "use polite Japanese action words",
+      rule: "ます forms are polite and useful for beginners.",
       examples: [
-        { label: "I like coffee", value: languageName, meaning: "simple preference" },
-        { label: "I like music", value: languageName, meaning: "reusable preference pattern" },
-        { label: "I dislike rain", value: languageName, meaning: "contrast pattern" },
+        { label: "行きます", value: "ikimasu", meaning: "go" },
+        { label: "食べます", value: "tabemasu", meaning: "eat" },
+        { label: "見ます", value: "mimasu", meaning: "see / watch" },
       ],
-      challengePrompt: "What is a good way to practice preference language?",
-      choices: ["Reuse one structure with many nouns", "Avoid repeating", "Skip full sentences"],
-      answer: "Reuse one structure with many nouns",
     },
     {
-      title: "Requests",
-      subtitle: "Ask politely for help or items",
-      lessonTitle: `${languageName} polite requests`,
-      lessonIntro: "Requests are practical and useful in daily situations right away.",
-      notes: [
-        "Keep request phrases short and polite.",
-        "Use them in restaurant, classroom, and travel contexts.",
-        "Tone matters just as much as wording.",
-      ],
+      category: "Grammar",
+      title: "Adjectives",
+      goal: "describe nouns with common adjectives",
+      rule: "Japanese has i-adjectives and na-adjectives.",
       examples: [
-        { label: "Please help me", value: languageName, meaning: "direct polite request" },
-        { label: "Please give me water", value: languageName, meaning: "item request" },
-        { label: "Please speak slowly", value: languageName, meaning: "comprehension request" },
+        { label: "いい", value: "ii", meaning: "good" },
+        { label: "大きい", value: "ookii", meaning: "big" },
+        { label: "小さい", value: "chiisai", meaning: "small" },
       ],
-      challengePrompt: "Which context benefits most from request phrases?",
-      choices: ["Real daily situations", "Only fiction", "No context at all"],
-      answer: "Real daily situations",
     },
     {
-      title: "Past tense",
-      subtitle: "Talk about what happened",
-      lessonTitle: `${languageName} past tense basics`,
-      lessonIntro: "A simple tense shift lets you say what you did or what happened before now.",
-      notes: [
-        "Compare present and past side by side.",
-        "Use common verbs first.",
-        "Keep the time reference visible.",
-      ],
+      category: "Phrases",
+      title: "Greeting phrases",
+      goal: "use essential Japanese greetings",
+      rule: "Polite set phrases are best learned as whole chunks.",
       examples: [
-        { label: "I went", value: languageName, meaning: "past movement" },
-        { label: "I ate", value: languageName, meaning: "past daily action" },
-        { label: "I saw", value: languageName, meaning: "past perception" },
+        { label: "こんにちは", value: "konnichiwa", meaning: "hello" },
+        { label: "ありがとう", value: "arigatou", meaning: "thank you" },
+        { label: "さようなら", value: "sayounara", meaning: "goodbye" },
       ],
-      challengePrompt: "What helps with early past tense practice?",
-      choices: ["Present and past comparison", "Ignoring time", "Rare verbs only"],
-      answer: "Present and past comparison",
     },
     {
-      title: "Future plans",
-      subtitle: "Say what you will do",
-      lessonTitle: `${languageName} future language`,
-      lessonIntro: "Future patterns help you speak about plans, goals, and intentions.",
-      notes: [
-        "Use time words to strengthen future meaning.",
-        "Keep your verbs familiar.",
-        "Simple plan sentences are enough.",
-      ],
+      category: "Sentences",
+      title: "Basic sentence order",
+      goal: "make simple Japanese sentences",
+      rule: "Japanese often uses subject/topic + object + verb.",
       examples: [
-        { label: "I will study", value: languageName, meaning: "future intention" },
-        { label: "I will go tomorrow", value: languageName, meaning: "future movement with time" },
-        { label: "I will meet a friend", value: languageName, meaning: "future social plan" },
+        { label: "私は水を飲みます", value: "watashi wa mizu o nomimasu", meaning: "I drink water" },
+        { label: "本を読みます", value: "hon o yomimasu", meaning: "I read a book" },
+        { label: "学校に行きます", value: "gakkou ni ikimasu", meaning: "I go to school" },
       ],
-      challengePrompt: "What makes future language easier?",
-      choices: ["Time words plus familiar verbs", "Only long speeches", "No context"],
-      answer: "Time words plus familiar verbs",
+    },
+  ],
+  th: [
+    {
+      category: "Letters",
+      title: "Thai consonants 1",
+      goal: "recognize the first Thai consonant letters",
+      rule: "Thai consonants have class and sound; beginners start with shape and sound.",
+      examples: [
+        { label: "ก", value: "gaw gai", meaning: "g / k sound, chicken letter" },
+        { label: "ข", value: "khaw khai", meaning: "kh sound, egg letter" },
+        { label: "ค", value: "khaw khwai", meaning: "kh sound, buffalo letter" },
+      ],
     },
     {
-      title: "Time words",
-      subtitle: "Use today, tomorrow, yesterday",
-      lessonTitle: `${languageName} time expressions`,
-      lessonIntro: "Time words make your speech more precise and natural.",
-      notes: [
-        "Use them with routine and tense patterns.",
-        "Review them often because they appear everywhere.",
-        "Practice in complete mini-lines.",
-      ],
+      category: "Letters",
+      title: "Thai consonants 2",
+      goal: "add more common Thai consonants",
+      rule: "Many Thai consonants share sounds but differ by tone class.",
       examples: [
-        { label: "Today", value: languageName, meaning: "present-day time marker" },
-        { label: "Tomorrow", value: languageName, meaning: "future time marker" },
-        { label: "Yesterday", value: languageName, meaning: "past time marker" },
+        { label: "จ", value: "jaw jaan", meaning: "j sound, plate letter" },
+        { label: "ด", value: "daw dek", meaning: "d sound, child letter" },
+        { label: "ต", value: "dtaw dtao", meaning: "dt sound, turtle letter" },
       ],
-      challengePrompt: "Why are time words important?",
-      choices: ["They make speech precise", "They are decorative only", "They remove meaning"],
-      answer: "They make speech precise",
     },
     {
-      title: "Travel essentials",
-      subtitle: "Handle movement and directions",
-      lessonTitle: `${languageName} travel phrases`,
-      lessonIntro: "Travel language gives you practical high-confidence wins.",
-      notes: [
-        "Short direction questions are very useful.",
-        "Practice left, right, and station-style words.",
-        "Use location language from earlier lessons.",
-      ],
+      category: "Letters",
+      title: "Thai vowels",
+      goal: "read beginner Thai vowel shapes",
+      rule: "Thai vowels can appear before, after, above, or below consonants.",
       examples: [
-        { label: "Where is the station?", value: languageName, meaning: "practical direction question" },
-        { label: "Left", value: languageName, meaning: "direction word" },
-        { label: "Right", value: languageName, meaning: "direction word" },
+        { label: "า", value: "aa", meaning: "long aa vowel" },
+        { label: "ิ", value: "i", meaning: "short i vowel above consonant" },
+        { label: "ู", value: "uu", meaning: "long uu vowel below consonant" },
       ],
-      challengePrompt: "What kind of travel phrase should beginners know?",
-      choices: ["Short practical questions", "Only poetry", "Advanced debates"],
-      answer: "Short practical questions",
     },
     {
-      title: "Ability",
-      subtitle: "Say can and cannot",
-      lessonTitle: `${languageName} ability expressions`,
-      lessonIntro: "Ability language lets you talk about skill, access, and understanding.",
-      notes: [
-        "Use can / cannot with familiar verbs.",
-        "Keep the sentence short.",
-        "Contrast positive and negative clearly.",
-      ],
+      category: "Letters",
+      title: "Thai tones",
+      goal: "notice tones in Thai words",
+      rule: "Thai meaning depends on tone, vowel length, and consonant class.",
       examples: [
-        { label: "I can read", value: languageName, meaning: "ability with reading" },
-        { label: "I can speak a little", value: languageName, meaning: "soft ability claim" },
-        { label: "I cannot hear", value: languageName, meaning: "negative ability" },
+        { label: "มา", value: "maa", meaning: "come" },
+        { label: "หมา", value: "mǎa", meaning: "dog" },
+        { label: "ม้า", value: "máa", meaning: "horse" },
       ],
-      challengePrompt: "How should ability be practiced?",
-      choices: ["With familiar verbs", "With only rare idioms", "Without sentences"],
-      answer: "With familiar verbs",
     },
     {
-      title: "Connecting ideas",
-      subtitle: "Use and, but, so",
-      lessonTitle: `${languageName} connectors`,
-      lessonIntro: "Connectors help your speech move beyond isolated statements.",
-      notes: [
-        "Two linked ideas are enough at first.",
-        "Use one connector repeatedly until it feels natural.",
-        "Meaning matters more than complexity.",
-      ],
+      category: "Grammar",
+      title: "Nouns",
+      goal: "learn useful Thai nouns",
+      rule: "Thai nouns do not change form for singular or plural.",
       examples: [
-        { label: "And", value: languageName, meaning: "add one idea to another" },
-        { label: "But", value: languageName, meaning: "contrast ideas" },
-        { label: "So", value: languageName, meaning: "show result" },
+        { label: "คน", value: "khon", meaning: "person" },
+        { label: "บ้าน", value: "baan", meaning: "home" },
+        { label: "น้ำ", value: "naam", meaning: "water" },
       ],
-      challengePrompt: "What does a connector help you do?",
-      choices: ["Link ideas", "Avoid meaning", "Remove structure"],
-      answer: "Link ideas",
     },
     {
-      title: "Reasons",
-      subtitle: "Explain why",
-      lessonTitle: `${languageName} reason language`,
-      lessonIntro: "Reason expressions make your speaking sound more intentional and complete.",
-      notes: [
-        "Keep the cause short and clear.",
-        "Use familiar words when adding reason.",
-        "One simple reason is enough at first.",
-      ],
+      category: "Grammar",
+      title: "Verbs",
+      goal: "use simple Thai action words",
+      rule: "Thai verbs do not conjugate by person.",
       examples: [
-        { label: "Why?", value: languageName, meaning: "basic reason question" },
-        { label: "Because I am busy", value: languageName, meaning: "simple explanation" },
-        { label: "So I cannot go", value: languageName, meaning: "result from a reason" },
+        { label: "ไป", value: "bpai", meaning: "go" },
+        { label: "กิน", value: "gin", meaning: "eat" },
+        { label: "ดู", value: "duu", meaning: "watch / look" },
       ],
-      challengePrompt: "What is the goal of reason language?",
-      choices: ["Explain why", "Hide meaning", "Only decorate speech"],
-      answer: "Explain why",
     },
     {
-      title: "Comparisons",
-      subtitle: "Say more, less, bigger, smaller",
-      lessonTitle: `${languageName} comparison language`,
-      lessonIntro: "Comparisons help you evaluate and describe more naturally.",
-      notes: [
-        "Start with size and preference comparisons.",
-        "Use one contrast pair at a time.",
-        "Say the comparison in a short sentence.",
-      ],
+      category: "Grammar",
+      title: "Adjectives",
+      goal: "describe people and things",
+      rule: "Thai adjectives usually come after the noun.",
       examples: [
-        { label: "Bigger", value: languageName, meaning: "size comparison" },
-        { label: "Better", value: languageName, meaning: "evaluation comparison" },
-        { label: "Smaller", value: languageName, meaning: "size contrast" },
+        { label: "ดี", value: "dii", meaning: "good" },
+        { label: "ใหญ่", value: "yai", meaning: "big" },
+        { label: "เล็ก", value: "lek", meaning: "small" },
       ],
-      challengePrompt: "Which kind of pair helps with comparison practice?",
-      choices: ["Contrast pairs", "Random lists", "No examples"],
-      answer: "Contrast pairs",
     },
     {
-      title: "Natural reactions",
-      subtitle: "Sound more human in conversation",
-      lessonTitle: `${languageName} reaction language`,
-      lessonIntro: "Small reactions can make conversations sound warmer and more natural.",
-      notes: [
-        "Use reaction words lightly, not constantly.",
-        "Listen for tone and feeling.",
-        "Pair reactions with real conversation moments.",
-      ],
+      category: "Words",
+      title: "Word meanings",
+      goal: "connect Thai script, sound, and meaning",
+      rule: "Study Thai words with script and romanization together.",
       examples: [
-        { label: "Really?", value: languageName, meaning: "surprise reaction" },
-        { label: "That is right", value: languageName, meaning: "agreement reaction" },
-        { label: "It is okay", value: languageName, meaning: "reassurance reaction" },
+        { label: "ข้าว", value: "khaao", meaning: "rice / meal" },
+        { label: "ชา", value: "chaa", meaning: "tea" },
+        { label: "กาแฟ", value: "gaa-fae", meaning: "coffee" },
       ],
-      challengePrompt: "What do reaction words improve?",
-      choices: ["Conversation feel", "Only spelling", "Nothing important"],
-      answer: "Conversation feel",
     },
     {
-      title: "Reading practice",
-      subtitle: "Read short useful chunks",
-      lessonTitle: `${languageName} short reading practice`,
-      lessonIntro: "Reading small, meaningful chunks builds confidence faster than overwhelming passages.",
-      notes: [
-        "Read for meaning first.",
-        "Then return to pronunciation and rhythm.",
-        "Use familiar patterns as anchors.",
-      ],
+      category: "Phrases",
+      title: "Greeting phrases",
+      goal: "use polite Thai greetings",
+      rule: "ครับ / ค่ะ adds politeness depending on speaker.",
       examples: [
-        { label: "Short line 1", value: languageName, meaning: "simple complete sentence" },
-        { label: "Short line 2", value: languageName, meaning: "everyday reading practice" },
-        { label: "Short line 3", value: languageName, meaning: "reused beginner pattern" },
+        { label: "สวัสดี", value: "sawat-dii", meaning: "hello" },
+        { label: "ขอบคุณ", value: "khop khun", meaning: "thank you" },
+        { label: "ขอโทษ", value: "kho thot", meaning: "sorry" },
       ],
-      challengePrompt: "What should come first in beginner reading?",
-      choices: ["Meaning", "Maximum speed", "Ignoring context"],
-      answer: "Meaning",
     },
     {
-      title: "Conversation review",
-      subtitle: "Pull key patterns together",
-      lessonTitle: `${languageName} conversation recap`,
-      lessonIntro: "This lesson helps you review the core pieces needed for basic conversation.",
-      notes: [
-        "Recycling patterns is a strength.",
-        "Use greetings, questions, identity lines, and polite responses together.",
-        "Notice what feels easy now compared to earlier lessons.",
-      ],
+      category: "Sentences",
+      title: "Basic sentence order",
+      goal: "make simple Thai sentences",
+      rule: "Thai often uses subject + verb + object order.",
       examples: [
-        { label: "Greeting", value: languageName, meaning: "open well" },
-        { label: "Identity", value: languageName, meaning: "introduce yourself" },
-        { label: "Question", value: languageName, meaning: "ask for help or information" },
+        { label: "ฉันกินข้าว", value: "chan gin khaao", meaning: "I eat rice" },
+        { label: "ฉันดื่มน้ำ", value: "chan duem naam", meaning: "I drink water" },
+        { label: "เขาไปบ้าน", value: "khao bpai baan", meaning: "he/she goes home" },
       ],
-      challengePrompt: "What is the point of a recap lesson?",
-      choices: ["Pull key patterns together", "Ignore earlier work", "Start from zero again"],
-      answer: "Pull key patterns together",
+    },
+  ],
+};
+
+function rotateChoices(answer: string, choices: string[], seed: number) {
+  const uniqueChoices = [answer, ...choices.filter((choice) => choice !== answer)].slice(0, 3);
+  return uniqueChoices.map((_, index) => uniqueChoices[(index + seed) % uniqueChoices.length]);
+}
+
+function getDailyFocus(unit: CourseUnit, skill: string) {
+  if (unit.category === "Letters") {
+    return `${skill.toLowerCase()} the letter sounds and read them inside blocks`;
+  }
+
+  if (unit.category === "Grammar") {
+    return `${skill.toLowerCase()} the grammar rule and use it in a tiny sentence`;
+  }
+
+  if (unit.category === "Words") {
+    return `${skill.toLowerCase()} each word, pronunciation, and meaning`;
+  }
+
+  if (unit.category === "Phrases") {
+    return `${skill.toLowerCase()} full phrases as reusable conversation chunks`;
+  }
+
+  if (unit.category === "Sentences") {
+    return `${skill.toLowerCase()} proper sentence order and endings`;
+  }
+
+  return `${skill.toLowerCase()} a short conversation using this unit`;
+}
+
+function buildQuizQuestions(unit: CourseUnit, skill: string, dayIndex: number): QuizQuestion[] {
+  const [first, second, third] = unit.examples;
+  const focus = getDailyFocus(unit, skill);
+
+  return [
+    {
+      prompt: `What does ${first.label} mean in today's lesson?`,
+      choices: rotateChoices(first.meaning, [second.meaning, third.meaning], dayIndex),
+      answer: first.meaning,
+      hint: `Check the example card for ${first.label}.`,
     },
     {
-      title: "Checkpoint",
-      subtitle: "Review the full 30-lesson block",
-      lessonTitle: `${languageName} checkpoint`,
-      lessonIntro: "You have reached the end of the current 30-lesson plan. Use this stage to review and consolidate.",
-      notes: [
-        "Review beats rushing ahead.",
-        "Weak areas should guide your next cycle of practice.",
-        "Confidence comes from controlled repetition.",
-      ],
-      examples: [
-        { label: "Sounds", value: languageName, meaning: "can you recognize and repeat the basics?" },
-        { label: "Words", value: languageName, meaning: "can you recall everyday vocabulary?" },
-        { label: "Grammar", value: languageName, meaning: "can you handle simple structure?" },
-      ],
-      challengePrompt: "What should you do after a checkpoint?",
-      choices: ["Review weak spots", "Ignore mistakes", "Skip all repetition"],
-      answer: "Review weak spots",
+      prompt: `Choose the pronunciation for ${second.label}.`,
+      choices: rotateChoices(second.value, [first.value, third.value], dayIndex + 1),
+      answer: second.value,
+      hint: `Pronunciation is shown under ${second.label}.`,
+    },
+    {
+      prompt: `Which rule belongs to ${unit.title}?`,
+      choices: rotateChoices(unit.rule, [focus, `Only memorize ${third.label} and skip usage`], dayIndex + 2),
+      answer: unit.rule,
+      hint: "The rule is the first power note.",
+    },
+    {
+      prompt: `What should you practice today?`,
+      choices: rotateChoices(focus, [unit.goal, "Random advanced sentences"], dayIndex + 3),
+      answer: focus,
+      hint: "Today's focus appears in the lesson introduction.",
     },
   ];
+}
+
+function createStage(unit: CourseUnit, index: number): LessonStage {
+  const week = Math.floor(index / 7) + 1;
+  const day = (index % 7) + 1;
+  const skill = daySkills[day - 1];
+  const focus = getDailyFocus(unit, skill);
+  const quizQuestions = buildQuizQuestions(unit, skill, index);
 
   return {
-    hero: `A 30-lesson ${languageName} plan that moves from sounds and script to conversation and grammar in separate study spaces.`,
-    stages: expandThirtyStagePlan(seeds),
+    id: `day-${index + 1}`,
+    step: `Day ${index + 1}`,
+    week,
+    day,
+    unitTitle: `${unit.category} · Week ${week}`,
+    skill,
+    title: `${unit.title}: ${skill}`,
+    subtitle: `Day ${day}: ${focus}.`,
+    xp: 10 + (day % 4) * 5,
+    lessonTitle: `${unit.title} - ${skill}`,
+    lessonIntro: `Today you will ${focus}. This lesson belongs to the ${unit.category.toLowerCase()} section, so the quiz checks only what you study here.`,
+    notes: [
+      unit.rule,
+      `Goal: ${unit.goal}.`,
+      "Tap each example card, say it aloud, then answer the quiz from this exact content.",
+    ],
+    examples: unit.examples,
+    challengePrompt: quizQuestions[0].prompt,
+    choices: quizQuestions[0].choices,
+    answer: quizQuestions[0].answer,
+    quizQuestions,
   };
 }
 
+function createYearCourse(units: CourseUnit[], languageName: string): CourseBlueprint {
+  const stages = Array.from({ length: 364 }, (_, index) => {
+    const unit = units[Math.floor(index / 7) % units.length];
+    return createStage(unit, index);
+  });
+
+  const finalUnit: CourseUnit = {
+    category: "Conversation",
+    title: "Yearly mastery checkpoint",
+    goal: `review your complete ${languageName} beginner path`,
+    rule: "A complete beginner path moves from letters to grammar, words, phrases, sentences, and conversation.",
+    examples: [
+      { label: "Letters", value: "sound and script", meaning: "read the writing system" },
+      { label: "Grammar", value: "word roles and rules", meaning: "build structure" },
+      { label: "Sentences", value: "complete thoughts", meaning: "communicate clearly" },
+    ],
+  };
+
+  return {
+    hero: `A full 1-year ${languageName} path: letters first, then grammar, words and meanings, phrases, proper sentences, and lesson-based quizzes.`,
+    totalDays: 365,
+    stages: [...stages, createStage(finalUnit, 364)],
+  };
+}
+
+function createGermanUnits(): CourseUnit[] {
+  return [
+    {
+      category: "Letters",
+      title: "German alphabet sounds",
+      goal: "read German letters with their common beginner sounds",
+      rule: "German uses the Latin alphabet, but some letters are pronounced differently from English.",
+      examples: [
+        { label: "a", value: "ah", meaning: "a sound as in Vater" },
+        { label: "e", value: "eh", meaning: "e sound as in gehen" },
+        { label: "i", value: "ee", meaning: "i sound as in ich" },
+      ],
+    },
+    {
+      category: "Letters",
+      title: "Umlauts and ß",
+      goal: "recognize special German letters",
+      rule: "Ä, Ö, Ü, and ß change pronunciation and meaning.",
+      examples: [
+        { label: "ä", value: "eh", meaning: "umlaut a sound" },
+        { label: "ö", value: "oe", meaning: "rounded front vowel" },
+        { label: "ß", value: "ss", meaning: "sharp s sound" },
+      ],
+    },
+    {
+      category: "Grammar",
+      title: "Nouns and gender",
+      goal: "learn nouns with der, die, and das",
+      rule: "German nouns have grammatical gender and are capitalized.",
+      examples: [
+        { label: "der Mann", value: "dehr man", meaning: "the man" },
+        { label: "die Frau", value: "dee frow", meaning: "the woman" },
+        { label: "das Buch", value: "dahs bookh", meaning: "the book" },
+      ],
+    },
+    {
+      category: "Grammar",
+      title: "Verbs",
+      goal: "use common German action words",
+      rule: "German verbs change endings by subject.",
+      examples: [
+        { label: "gehen", value: "GAY-en", meaning: "to go" },
+        { label: "essen", value: "ESS-en", meaning: "to eat" },
+        { label: "sehen", value: "ZAY-en", meaning: "to see" },
+      ],
+    },
+    {
+      category: "Grammar",
+      title: "Adjectives",
+      goal: "describe people and things",
+      rule: "German adjectives can change ending before nouns.",
+      examples: [
+        { label: "gut", value: "goot", meaning: "good" },
+        { label: "groß", value: "grohs", meaning: "big" },
+        { label: "klein", value: "kline", meaning: "small" },
+      ],
+    },
+    {
+      category: "Words",
+      title: "Word meanings",
+      goal: "learn essential German words with meaning",
+      rule: "Study German nouns with their article from the start.",
+      examples: [
+        { label: "Wasser", value: "VAH-ser", meaning: "water" },
+        { label: "Brot", value: "broht", meaning: "bread" },
+        { label: "Schule", value: "SHOO-luh", meaning: "school" },
+      ],
+    },
+    {
+      category: "Phrases",
+      title: "Greeting phrases",
+      goal: "use everyday German phrases",
+      rule: "German has casual and polite greeting choices.",
+      examples: [
+        { label: "Hallo", value: "HAH-loh", meaning: "hello" },
+        { label: "Danke", value: "DAHN-kuh", meaning: "thank you" },
+        { label: "Tschüss", value: "chooss", meaning: "bye" },
+      ],
+    },
+    {
+      category: "Sentences",
+      title: "Basic sentence order",
+      goal: "make simple German sentences",
+      rule: "In a normal German statement, the conjugated verb usually comes second.",
+      examples: [
+        { label: "Ich trinke Wasser", value: "ikh TRIN-kuh VAH-ser", meaning: "I drink water" },
+        { label: "Ich lese ein Buch", value: "ikh LAY-zuh ine bookh", meaning: "I read a book" },
+        { label: "Er geht zur Schule", value: "air gayt tsoor SHOO-luh", meaning: "he goes to school" },
+      ],
+    },
+  ];
+}
+
+function createFrenchUnits(): CourseUnit[] {
+  return [
+    {
+      category: "Letters",
+      title: "French alphabet sounds",
+      goal: "read French letters with beginner pronunciation",
+      rule: "French spelling uses many silent final letters.",
+      examples: [
+        { label: "a", value: "ah", meaning: "a sound" },
+        { label: "e", value: "uh / eh", meaning: "variable e sound" },
+        { label: "u", value: "front rounded u", meaning: "French u sound" },
+      ],
+    },
+    {
+      category: "Letters",
+      title: "Accents and ç",
+      goal: "recognize common French accent marks",
+      rule: "Accent marks can change pronunciation or distinguish words.",
+      examples: [
+        { label: "é", value: "ay", meaning: "closed e sound" },
+        { label: "è", value: "eh", meaning: "open e sound" },
+        { label: "ç", value: "s", meaning: "soft c sound" },
+      ],
+    },
+    {
+      category: "Grammar",
+      title: "Nouns and gender",
+      goal: "learn nouns with le and la",
+      rule: "French nouns are masculine or feminine.",
+      examples: [
+        { label: "le livre", value: "luh leevr", meaning: "the book" },
+        { label: "la maison", value: "lah meh-zon", meaning: "the house" },
+        { label: "l'école", value: "lay-kol", meaning: "the school" },
+      ],
+    },
+    {
+      category: "Grammar",
+      title: "Verbs",
+      goal: "use common French action words",
+      rule: "French verbs change endings by subject.",
+      examples: [
+        { label: "aller", value: "ah-lay", meaning: "to go" },
+        { label: "manger", value: "mahn-zhay", meaning: "to eat" },
+        { label: "voir", value: "vwahr", meaning: "to see" },
+      ],
+    },
+    {
+      category: "Grammar",
+      title: "Adjectives",
+      goal: "describe nouns in French",
+      rule: "French adjectives often agree with noun gender and number.",
+      examples: [
+        { label: "bon", value: "bohn", meaning: "good" },
+        { label: "grand", value: "grahn", meaning: "big / tall" },
+        { label: "petit", value: "puh-tee", meaning: "small" },
+      ],
+    },
+    {
+      category: "Words",
+      title: "Word meanings",
+      goal: "learn useful French words with meaning",
+      rule: "Learn French words with article, pronunciation, and meaning.",
+      examples: [
+        { label: "eau", value: "oh", meaning: "water" },
+        { label: "pain", value: "pan", meaning: "bread" },
+        { label: "ami", value: "ah-mee", meaning: "friend" },
+      ],
+    },
+    {
+      category: "Phrases",
+      title: "Greeting phrases",
+      goal: "use everyday French phrases",
+      rule: "French greetings change by formality and time of day.",
+      examples: [
+        { label: "Bonjour", value: "bohn-zhoor", meaning: "hello / good day" },
+        { label: "Merci", value: "mehr-see", meaning: "thank you" },
+        { label: "Au revoir", value: "oh ruh-vwahr", meaning: "goodbye" },
+      ],
+    },
+    {
+      category: "Sentences",
+      title: "Basic sentence order",
+      goal: "make simple French sentences",
+      rule: "French usually uses subject + verb + object order.",
+      examples: [
+        { label: "Je bois de l'eau", value: "zhuh bwa duh loh", meaning: "I drink water" },
+        { label: "Je lis un livre", value: "zhuh lee un leevr", meaning: "I read a book" },
+        { label: "Il va à l'école", value: "eel vah ah lay-kol", meaning: "he goes to school" },
+      ],
+    },
+  ];
+}
+
+function createSpanishUnits(): CourseUnit[] {
+  return [
+    {
+      category: "Letters",
+      title: "Spanish alphabet sounds",
+      goal: "read Spanish letters with consistent pronunciation",
+      rule: "Spanish spelling is more phonetic than English.",
+      examples: [
+        { label: "a", value: "ah", meaning: "open a sound" },
+        { label: "e", value: "eh", meaning: "e sound" },
+        { label: "i", value: "ee", meaning: "i sound" },
+      ],
+    },
+    {
+      category: "Letters",
+      title: "Ñ and accent marks",
+      goal: "recognize Spanish special spelling signs",
+      rule: "Ñ is its own letter, and accent marks show stress or distinguish words.",
+      examples: [
+        { label: "ñ", value: "ny", meaning: "ny sound as in español" },
+        { label: "á", value: "stressed a", meaning: "accented a" },
+        { label: "ll", value: "y", meaning: "often y sound in many accents" },
+      ],
+    },
+    {
+      category: "Grammar",
+      title: "Nouns and gender",
+      goal: "learn nouns with el and la",
+      rule: "Spanish nouns are usually masculine or feminine.",
+      examples: [
+        { label: "el libro", value: "el LEE-bro", meaning: "the book" },
+        { label: "la casa", value: "lah KAH-sah", meaning: "the house" },
+        { label: "la escuela", value: "lah es-KWEH-lah", meaning: "the school" },
+      ],
+    },
+    {
+      category: "Grammar",
+      title: "Verbs",
+      goal: "use common Spanish action words",
+      rule: "Spanish verbs change endings by subject and tense.",
+      examples: [
+        { label: "ir", value: "eer", meaning: "to go" },
+        { label: "comer", value: "koh-MEHR", meaning: "to eat" },
+        { label: "ver", value: "behr", meaning: "to see" },
+      ],
+    },
+    {
+      category: "Grammar",
+      title: "Adjectives",
+      goal: "describe nouns in Spanish",
+      rule: "Spanish adjectives often agree with noun gender and number.",
+      examples: [
+        { label: "bueno", value: "BWEH-noh", meaning: "good" },
+        { label: "grande", value: "GRAHN-deh", meaning: "big" },
+        { label: "pequeño", value: "peh-KEH-nyoh", meaning: "small" },
+      ],
+    },
+    {
+      category: "Words",
+      title: "Word meanings",
+      goal: "learn useful Spanish words with meaning",
+      rule: "Pair every Spanish word with pronunciation and meaning.",
+      examples: [
+        { label: "agua", value: "AH-gwah", meaning: "water" },
+        { label: "pan", value: "pahn", meaning: "bread" },
+        { label: "amigo", value: "ah-MEE-goh", meaning: "friend" },
+      ],
+    },
+    {
+      category: "Phrases",
+      title: "Greeting phrases",
+      goal: "use everyday Spanish phrases",
+      rule: "Spanish greetings can be casual or polite depending on context.",
+      examples: [
+        { label: "Hola", value: "OH-lah", meaning: "hello" },
+        { label: "Gracias", value: "GRAH-syahs", meaning: "thank you" },
+        { label: "Adiós", value: "ah-DYOHS", meaning: "goodbye" },
+      ],
+    },
+    {
+      category: "Sentences",
+      title: "Basic sentence order",
+      goal: "make simple Spanish sentences",
+      rule: "Spanish commonly uses subject + verb + object, but subject pronouns can be dropped.",
+      examples: [
+        { label: "Yo bebo agua", value: "yoh BEH-boh AH-gwah", meaning: "I drink water" },
+        { label: "Leo un libro", value: "LEH-oh oon LEE-bro", meaning: "I read a book" },
+        { label: "Él va a la escuela", value: "el bah ah lah es-KWEH-lah", meaning: "he goes to school" },
+      ],
+    },
+  ];
+}
+
+function createFallbackUnits(languageName: string): CourseUnit[] {
+  return [
+    {
+      category: "Letters",
+      title: "Letters and sounds",
+      goal: `learn the first ${languageName} sounds and writing patterns`,
+      rule: `Start ${languageName} by connecting written form, sound, and meaning.`,
+      examples: [
+        { label: "Sound 1", value: languageName, meaning: "first beginner sound" },
+        { label: "Sound 2", value: languageName, meaning: "second beginner sound" },
+        { label: "Sound 3", value: languageName, meaning: "third beginner sound" },
+      ],
+    },
+    {
+      category: "Grammar",
+      title: "Nouns, verbs, and adjectives",
+      goal: `learn basic ${languageName} word roles`,
+      rule: "Nouns name things, verbs show actions, and adjectives describe.",
+      examples: [
+        { label: "Noun", value: languageName, meaning: "person, place, or thing" },
+        { label: "Verb", value: languageName, meaning: "action word" },
+        { label: "Adjective", value: languageName, meaning: "describing word" },
+      ],
+    },
+    {
+      category: "Sentences",
+      title: "Proper sentences",
+      goal: `build clear beginner ${languageName} sentences`,
+      rule: "A proper sentence needs clear word order and a complete meaning.",
+      examples: [
+        { label: "I drink water", value: languageName, meaning: "simple action sentence" },
+        { label: "I read a book", value: languageName, meaning: "object sentence" },
+        { label: "The house is big", value: languageName, meaning: "descriptive sentence" },
+      ],
+    },
+  ];
+}
+
+function getUnitsForLanguage(languageCode: string, languageName: string) {
+  if (languageCode === "de") {
+    return createGermanUnits();
+  }
+
+  if (languageCode === "fr") {
+    return createFrenchUnits();
+  }
+
+  if (languageCode === "es") {
+    return createSpanishUnits();
+  }
+
+  return languageUnits[languageCode] ?? createFallbackUnits(languageName);
+}
+
+const koreanCourse = createYearCourse(koreanUnits, "Korean");
+
 export function getCourse(languageCode?: string | string[]) {
   const language = getLanguageByCode(languageCode);
-  return language.code === "ko" ? koreanCourse : createGenericCourse(language.name);
+  return language.code === "ko"
+    ? koreanCourse
+    : createYearCourse(getUnitsForLanguage(language.code, language.name), language.name);
 }
 
 export function getLessonStage(languageCode?: string | string[], stageId?: string | string[]) {
